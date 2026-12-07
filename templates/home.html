@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — TurFirm{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Добро пожаловать в TurFirm</h1>
+    <p class="lead">
+        Туристическое веб-приложение для поиска и бронирования туров.
+    </p>
+    <hr class="my-4">
+    <p>
+        {% if user.is_authenticated %}
+            Вы вошли как <strong>{{ user.username }}</strong> ({{ user.get_role_display }}).
+            <a href="{% url 'accounts:profile' %}" class="btn btn-primary mt-3">Перейти в профиль</a>
+        {% else %}
+            Зарегистрируйтесь или войдите, чтобы начать бронирование.
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary mt-3">Регистрация</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary mt-3">Войти</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

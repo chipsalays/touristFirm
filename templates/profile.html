@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — TurFirm{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4">Личный кабинет</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ user.username }}</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Email:</strong> {{ user.email|default:"Не указан" }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Роль:</strong> {{ user.get_role_display }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ссылки в зависимости от роли -->
+        <div class="mt-4">
+            {% if user.role == 'client' %}
+            <div class="alert alert-info">
+                <a href="#" class="alert-link">Мои брони</a> — скоро будет доступно
+            </div>
+            {% elif user.role == 'agent' %}
+            <div class="alert alert-info">
+                <a href="#" class="alert-link">Панель агента</a> — скоро будет доступно
+            </div>
+            {% elif user.role == 'admin' %}
+            <div class="alert alert-info">
+                <a href="/admin/" class="alert-link">Админ-панель</a> — управление системой
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

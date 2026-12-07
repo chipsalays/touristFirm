@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Не найдено{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1 text-warning">404</h1>
+    <h2>Страница не найдена</h2>
+    <p class="lead">Запрошенная страница не существует.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-primary mt-3">На главную</a>
+</div>
+{% endblock %}

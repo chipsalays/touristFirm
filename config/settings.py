@@ -69,7 +69,8 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # Папка templates/ в корне проекта — общие шаблоны для всех приложений
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -138,3 +139,16 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Указываем, что основной моделью пользователей является User из приложения accounts.
 # Это нужно ДО первой миграции, чтобы Django использовала нашу модель вместо стандартной.
 AUTH_USER_MODEL = "accounts.User"
+
+# =============================================================================
+# Настройки аутентификации
+# =============================================================================
+# URL-адрес, на который перенаправляет неавторизованный пользователь.
+# Имя URL-шаблона: accounts:login → accounts/urls.py
+LOGIN_URL = "accounts:login"
+
+# Куда перенаправлять после успешного входа.
+LOGIN_REDIRECT_URL = "home"
+
+# Куда перенаправлять после выхода.
+LOGOUT_REDIRECT_URL = "home"
