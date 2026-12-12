@@ -1,7 +1,7 @@
 """URL-конфигурация проекта TurFirm.
 
 Подключает админ-панель Django, маршруты core (главная),
-accounts (аутентификация) и catalog (каталог туров).
+accounts (аутентификация), catalog (каталог туров) и booking (бронирования).
 """
 
 from django.contrib import admin
@@ -12,4 +12,5 @@ urlpatterns = [
     path("", include("core.urls")),
     path("accounts/", include("accounts.urls")),
     path("catalog/", include("catalog.urls")),
+    path("booking/", include("booking.urls")),
 ]

@@ -154,13 +154,13 @@
                     <!-- Ссылка «Мои брони» — только для клиентов -->
                     {% if user.is_authenticated and user.role == 'client' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:profile' %}#bookings">Мои брони</a>
+                        <a class="nav-link" href="{% url 'booking:my_bookings' %}">Мои брони</a>
                     </li>
                     {% endif %}
                     <!-- Ссылка «Панель агента» — для агентов и админов -->
                     {% if user.is_authenticated and user.role in 'agent admin' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:profile' %}#agent">Панель агента</a>
+                        <a class="nav-link" href="{% url 'booking:agent_bookings' %}">Панель агента</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'catalog:my_tours' %}">Управление турами</a>

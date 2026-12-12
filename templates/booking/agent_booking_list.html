@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Панель агента — Брони — TurFirm{% endblock %}
+
+{% block content %}
+<div class="container tour-section">
+    <h2 class="mb-4">Панель агента — Брони</h2>
+
+    <!-- Фильтр по статусу -->
+    <div class="mb-4">
+        <form method="get" class="d-flex gap-2">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="">Все статусы</option>
+                {% for code, name in booking_statuses %}
+                <option value="{{ code }}" {% if current_status == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Клиент</th>
+                    <th>Тур</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                    <th>Дата</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td><strong>#{{ booking.pk }}</strong></td>
+                    <td>{{ booking.user.username }}</td>
+                    <td>{{ booking.tour.title|truncatechars:25 }}</td>
+                    <td>
+                        <span class="badge {% if booking.status == 'created' %}bg-secondary
+                            {% elif booking.status == 'pending' %}bg-warning text-dark
+                            {% elif booking.status == 'confirmed' %}bg-info text-dark
+                            {% elif booking.status == 'paid' %}bg-success
+                            {% elif booking.status == 'cancelled' %}bg-danger{% endif %}">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ booking.total_price }} ₽</td>
+                    <td>{{ booking.created_at|date:"d.m.Y" }}</td>
+                    <td>
+                        <a href="{% url 'booking:booking_detail' booking.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                            Детали
+                        </a>
+                        {% if booking.status == 'created' %}
+                        <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="pending">
+                            <button type="submit" class="btn btn-sm btn-warning">На рассмотрение</button>
+                        </form>
+                        {% endif %}
+                        {% if booking.status == 'pending' %}
+                        <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="confirmed">
+                            <button type="submit" class="btn btn-sm btn-info text-white">Подтвердить</button>
+                        </form>
+                        {% endif %}
+                        {% if booking.status == 'confirmed' %}
+                        <form method="post" action="{% url 'booking:agent_pay' booking.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-success">Оплатить</button>
+                        </form>
+                        {% endif %}
+                        {% if booking.status != 'paid' and booking.status != 'cancelled' %}
+                        <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="cancelled">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Отменить</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="text-muted fs-5">Броней не найдено.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

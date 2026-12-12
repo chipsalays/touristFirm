@@ -1,122 +1,115 @@
 from datetime import date
 
-from django.test import TestCase
-from django.conf import settings
+from django.test import TestCase, Client, RequestFactory
+from django.core.exceptions import ValidationError
+from django.contrib.auth import get_user_model
+from django.urls import reverse
 
 from accounts.models import User
 from catalog.models import Country, Hotel, MealType, Tour
 from booking.models import Booking, Payment
+from booking.services.status_machine import StatusMachine, ALLOWED_TRANSITIONS
+
+User = get_user_model()
 
 
-class BookingModelTest(TestCase):
-    """Тесты для модели Booking."""
+class StatusMachineCanTransitionTest(TestCase):
+    """Тесты метода can_transition."""
 
-    def setUp(self):
-        """Создаём связанные объекты для тестов."""
-        self.user = User.objects.create_user(
-            username="client1",
-            password="testpass123",
-            role="client",
-        )
-        self.country = Country.objects.create(name="Таиланд")
-        self.hotel = Hotel.objects.create(
-            name="Banyan Tree Phuket",
-            stars=5,
-            country=self.country,
-        )
-        self.meal = MealType.objects.create(name="Завтрак")
-        self.tour = Tour.objects.create(
-            title="Путешествие в Пхукет",
-            country=self.country,
-            hotel=self.hotel,
-            meal_type=self.meal,
-            price=85000.00,
-            available_from=date(2026, 9, 1),
-            available_to=date(2026, 9, 15),
-            created_by=self.user,
-        )
+    def test_created_to_pending(self):
+        self.assertTrue(StatusMachine.can_transition("created", "pending"))
 
-    def test_create_booking_with_default_status(self):
-        """
-        Создание бронирования со статусом по умолчанию created.
-        """
-        booking = Booking.objects.create(
-            user=self.user,
-            tour=self.tour,
-            total_price=85000.00,
-        )
-        self.assertEqual(booking.status, "created")
-        self.assertEqual(booking.user, self.user)
-        self.assertEqual(booking.tour, self.tour)
-        self.assertEqual(booking.total_price, 85000.00)
-        # Проверяем __str__
-        self.assertIn("Booking", str(booking))
-        self.assertIn("client1", str(booking))
+    def test_created_to_cancelled(self):
+        self.assertTrue(StatusMachine.can_transition("created", "cancelled"))
 
-    def test_booking_status_choices(self):
-        """Проверка, что все статусы определены в choices."""
-        expected_statuses = [
-            "created", "pending", "confirmed", "paid", "cancelled"
-        ]
-        actual_statuses = [s[0] for s in Booking.STATUS_CHOICES]
-        for status in expected_statuses:
-            self.assertIn(status, actual_statuses)
+    def test_pending_to_confirmed(self):
+        self.assertTrue(StatusMachine.can_transition("pending", "confirmed"))
+
+    def test_pending_to_cancelled(self):
+        self.assertTrue(StatusMachine.can_transition("pending", "cancelled"))
+
+    def test_confirmed_to_paid(self):
+        self.assertTrue(StatusMachine.can_transition("confirmed", "paid"))
+
+    def test_confirmed_to_cancelled(self):
+        self.assertTrue(StatusMachine.can_transition("confirmed", "cancelled"))
+
+    def test_paid_is_final(self):
+        self.assertFalse(StatusMachine.can_transition("paid", "created"))
+        self.assertFalse(StatusMachine.can_transition("paid", "confirmed"))
+
+    def test_cancelled_is_final(self):
+        self.assertFalse(StatusMachine.can_transition("cancelled", "pending"))
+        self.assertFalse(StatusMachine.can_transition("cancelled", "created"))
+
+    def test_created_to_paid_forbidden(self):
+        self.assertFalse(StatusMachine.can_transition("created", "paid"))
+
+    def test_pending_to_paid_forbidden(self):
+        self.assertFalse(StatusMachine.can_transition("pending", "paid"))
 
 
-class PaymentModelTest(TestCase):
-    """Тесты для модели Payment."""
+class StatusMachineTransitionTest(TestCase):
+    """Тесты метода transition."""
 
     def setUp(self):
-        """Создаём связанные объекты для тестов."""
-        self.user = User.objects.create_user(
-            username="client2",
-            password="testpass123",
-            role="client",
-        )
-        self.country = Country.objects.create(name="ОАЭ")
-        self.hotel = Hotel.objects.create(
-            name="Atlantis The Palm",
-            stars=5,
-            country=self.country,
-        )
-        self.meal = MealType.objects.create(name="Полупансион")
+        self.client_user = User.objects.create_user(username="client1", password="test123", role="client")
+        self.agent_user = User.objects.create_user(username="agent1", password="test123", role="agent")
+        self.country = Country.objects.create(name="Турция")
+        self.hotel = Hotel.objects.create(name="Rixos Premium 5", stars=5, country=self.country)
+        self.meal = MealType.objects.create(name="Всё включено")
         self.tour = Tour.objects.create(
-            title="Роскошный Дубай",
-            country=self.country,
-            hotel=self.hotel,
-            meal_type=self.meal,
-            price=120000.00,
-            available_from=date(2026, 10, 1),
-            available_to=date(2026, 10, 10),
-            created_by=self.user,
-        )
-        self.booking = Booking.objects.create(
-            user=self.user,
-            tour=self.tour,
-            total_price=120000.00,
+            title="Отдых в Анталии",
+            country=self.country, hotel=self.hotel, meal_type=self.meal,
+            price=50000.00,
+            available_from=date(2026, 6, 1), available_to=date(2026, 6, 14),
+            created_by=self.agent_user,
         )
 
-    def test_payment_one_to_one_with_booking(self):
-        """
-        Связь Payment ↔ Booking — OneToOne.
-        Создаём платёж и проверяем, что он привязан к бронированию.
-        """
-        payment = Payment.objects.create(
-            booking=self.booking,
-            amount=120000.00,
-            transaction_id="TXN-2026-001",
-        )
-        # Проверяем связь OneToOne
-        self.assertEqual(payment.booking, self.booking)
-        # Обратная связь через related_name="payment"
-        self.assertEqual(self.booking.payment, payment)
-        self.assertEqual(payment.amount, 120000.00)
-        self.assertEqual(payment.status, "pending")
+    def test_client_cannot_confirm_booking(self):
+        """Клиент не может подтвердить бронь (только агент)."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="pending")
+        with self.assertRaises(ValidationError):
+            StatusMachine.transition(booking, "confirmed", self.client_user)
 
-    def test_payment_default_status(self):
-        """Статус платежа по умолчанию — pending."""
-        payment = Payment.objects.create(
-            booking=self.booking,
-            amount=50000.00,
-        )
-        self.assertEqual(payment.status, "pending")
+    def test_client_cannot_pay_booking(self):
+        """Клиент не может оплатить бронь (только агент)."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="confirmed")
+        with self.assertRaises(ValidationError):
+            StatusMachine.transition(booking, "paid", self.client_user)
+
+    def test_client_can_cancel_own_booking_in_created(self):
+        """Клиент может отменить свою бронь в created."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="created")
+        StatusMachine.transition(booking, "cancelled", self.client_user)
+        self.assertEqual(booking.status, "cancelled")
+
+    def test_client_can_cancel_own_booking_in_pending(self):
+        """Клиент может отменить свою бронь в pending."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="pending")
+        StatusMachine.transition(booking, "cancelled", self.client_user)
+        self.assertEqual(booking.status, "cancelled")
+
+    def test_client_cannot_cancel_paid_booking(self):
+        """Клиент не может отменить оплаченную бронь."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="paid")
+        with self.assertRaises(ValidationError):
+            StatusMachine.transition(booking, "cancelled", self.client_user)
+
+    def test_agent_can_confirm_booking(self):
+        """Агент может подтвердить бронь."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="pending")
+        StatusMachine.transition(booking, "confirmed", self.agent_user)
+        self.assertEqual(booking.status, "confirmed")
+
+    def test_agent_can_pay_booking(self):
+        """Агент может отметить оплату."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="confirmed")
+        StatusMachine.transition(booking, "paid", self.agent_user)
+        self.assertEqual(booking.status, "paid")
+
+    def test_agent_cannot_confirm_cancelled_booking(self):
+        """Нельзя подтвердить отменённую бронь."""
+        booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="cancelled")
+        with self.assertRaises(ValidationError):
+            StatusMachine.transition(booking, "confirmed", self.agent_user)

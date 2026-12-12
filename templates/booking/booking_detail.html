@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Бронь #{{ booking.pk }} — TurFirm{% endblock %}
+
+{% block content %}
+<div class="container tour-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'booking:my_bookings' %}">Мои брони</a></li>
+            <li class="breadcrumb-item active">Бронь #{{ booking.pk }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fw-bold mb-0">Бронь #{{ booking.pk }}</h3>
+                        <span class="badge {% if booking.status == 'created' %}bg-secondary
+                            {% elif booking.status == 'pending' %}bg-warning text-dark
+                            {% elif booking.status == 'confirmed' %}bg-info text-dark
+                            {% elif booking.status == 'paid' %}bg-success
+                            {% elif booking.status == 'cancelled' %}bg-danger{% endif %} fs-6">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="fw-bold">{{ booking.tour.title }}</h5>
+                    <div class="row mb-3">
+                        <div class="col-sm-6">
+                            <strong>Страна:</strong> {{ booking.tour.country.name }}
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Отель:</strong> {{ booking.tour.hotel.name }} ({{ booking.tour.hotel.stars }}★)
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Питание:</strong> {{ booking.tour.meal_type.name }}
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Даты:</strong> {{ booking.tour.available_from|date:"d.m.Y" }} — {{ booking.tour.available_to|date:"d.m.Y" }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>Клиент:</strong> {{ booking.user.username }}
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Сумма:</strong> {{ booking.total_price }} ₽
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Создана:</strong> {{ booking.created_at|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+
+                    {% if booking.payment %}
+                    <hr>
+                    <h5 class="fw-bold mt-3">Платёж</h5>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>Сумма:</strong> {{ booking.payment.amount }} ₽
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Статус:</strong> {{ booking.payment.get_status_display }}
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>ID транзакции:</strong> {{ booking.payment.transaction_id }}
+                        </div>
+                        {% if booking.payment.paid_at %}
+                        <div class="col-sm-6">
+                            <strong>Оплачена:</strong> {{ booking.payment.paid_at|date:"d.m.Y H:i" }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            {% if is_owner and booking.status == 'created' %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">Действия</h5>
+                    <form method="post" action="{% url 'booking:booking_cancel' booking.pk %}" class="mb-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger w-100">Отменить бронь</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if is_agent %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">Действия агента</h5>
+                    {% if booking.status == 'created' %}
+                    <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="mb-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="pending">
+                        <button type="submit" class="btn btn-warning w-100 mb-2">На рассмотрение</button>
+                    </form>
+                    {% endif %}
+                    {% if booking.status == 'pending' %}
+                    <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="mb-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="confirmed">
+                        <button type="submit" class="btn btn-info w-100 mb-2 text-white">Подтвердить</button>
+                    </form>
+                    {% endif %}
+                    {% if booking.status == 'confirmed' %}
+                    <form method="post" action="{% url 'booking:agent_pay' booking.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success w-100 mb-2">Отметить оплату</button>
+                    </form>
+                    {% endif %}
+                    {% if booking.status != 'paid' and booking.status != 'cancelled' %}
+                    <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="mb-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="cancelled">
+                        <button type="submit" class="btn btn-outline-danger w-100">Отменить</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

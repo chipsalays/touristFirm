@@ -87,9 +87,10 @@
                         </p>
                         <p class="tour-info mb-1">{{ tour.hotel.name }}</p>
                         <p class="tour-info mb-2">{{ tour.meal_type.name }}</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="tour-price">{{ tour.price }} ₽</span>
-                        </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="tour-price">{{ tour.price }} ₽</span>
+                        <a href="{% url 'catalog:tour_detail' tour.pk %}" class="btn btn-outline-primary btn-sm">Подробнее</a>
+                    </div>
                     </div>
                 </div>
             </div>
