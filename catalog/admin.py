@@ -30,33 +30,9 @@ class MealTypeAdmin(admin.ModelAdmin):
 
 @admin.register(Tour)
 class TourAdmin(admin.ModelAdmin):
-    """Админка для управления турами."""
-
-    list_display = (
-        "title",
-        "country",
-        "hotel",
-        "price",
-        "is_active",
-        "created_by",
-        "created_at",
-    )
+    list_display = ("title", "country", "hotel", "price", "is_active", "created_by", "created_at")
     list_filter = ("is_active", "country", "hotel", "meal_type")
     search_fields = ("title",)
-    # Поля, доступные для редактирования в форме
     list_editable = ("is_active",)
-    # Поля для отображения в режиме детального просмотра
-    fields = (
-        "title",
-        "country",
-        "hotel",
-        "meal_type",
-        "price",
-        "available_from",
-        "available_to",
-        "is_active",
-        "created_by",
-        "created_at",
-    )
-    # created_at — только для чтения
+    fields = ("title", "country", "hotel", "meal_type", "price", "available_from", "available_to", "is_active", "created_by", "created_at")
     readonly_fields = ("created_at",)

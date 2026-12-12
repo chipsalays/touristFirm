@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tour.title }} — TurFirm{% endblock %}
+
+{% block content %}
+<div class="container tour-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'catalog:tour_list' %}">Каталог</a></li>
+            <li class="breadcrumb-item active">{{ tour.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Основная информация -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg, #90e0ef, #0077b6); height: 300px; display: flex; align-items: center; justify-content: center; font-size: 5rem; border-radius: 12px 12px 0 0;">
+                    🏖️
+                </div>
+                <div class="card-body p-4">
+                    <h1 class="card-title fw-bold mb-3">{{ tour.title }}</h1>
+
+                    {% if not tour.is_active %}
+                    <div class="alert alert-warning mb-3">
+                        <strong>⚠️ Тур снят с продажи</strong>
+                    </div>
+                    {% endif %}
+
+                    <div class="row mb-4">
+                        <div class="col-sm-6 mb-2">
+                            <strong>Страна:</strong> {{ tour.country.name }}
+                        </div>
+                        <div class="col-sm-6 mb-2">
+                            <strong>Отель:</strong> {{ tour.hotel.name }} ({{ tour.hotel.stars }}★)
+                        </div>
+                        <div class="col-sm-6 mb-2">
+                            <strong>Питание:</strong> {{ tour.meal_type.name }}
+                        </div>
+                        <div class="col-sm-6 mb-2">
+                            <strong>Даты:</strong> {{ tour.available_from|date:"d.m.Y" }} — {{ tour.available_to|date:"d.m.Y" }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Для агентов -->
+                    {% if is_agent %}
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="{% url 'catalog:tour_edit' tour.pk %}" class="btn btn-warning">
+                            ✏️ Редактировать
+                        </a>
+                        {% if tour.is_active %}
+                        <form method="post" action="{% url 'catalog:tour_toggle' tour.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">
+                                🚫 Снять с продажи
+                            </button>
+                        </form>
+                        {% else %}
+                        <form method="post" action="{% url 'catalog:tour_toggle' tour.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">
+                                ✅ Вернуть в продажу
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Цена и бронирование -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h3 class="tour-price mb-3">{{ tour.price }} ₽</h3>
+                    <p class="text-muted mb-4">за человека</p>
+                    <a href="#" class="btn btn-search w-100" title="Бронирование доступно с дня 8">
+                        Забронировать
+                    </a>
+                    <small class="text-muted d-block mt-2">Функция бронирования будет доступна скоро</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

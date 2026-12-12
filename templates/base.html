@@ -18,6 +18,120 @@
         main {
             flex: 1;
         }
+
+        /* Hero-секция — большой баннер на всю ширину */
+        .hero-section {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #90e0ef 100%);
+            color: #fff;
+            padding: 60px 0 100px;
+            position: relative;
+            margin-top: -1px;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+        .hero-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Форма поиска туров */
+        .search-form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: -60px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 10;
+        }
+        .search-form-card .form-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+        .search-form-card .form-select,
+        .search-form-card .form-control {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+        .search-form-card .form-select:focus,
+        .search-form-card .form-control:focus {
+            border-color: #ff6b00;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.15);
+        }
+
+        /* Кнопка поиска */
+        .btn-search {
+            background: #ff6b00;
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 12px;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .btn-search:hover {
+            background: #e55d00;
+            color: #fff;
+        }
+        .btn-search svg {
+            vertical-align: middle;
+        }
+
+        /* Секция с турами */
+        .tour-section {
+            padding: 40px 0 60px;
+        }
+        .tour-section h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: #212529;
+        }
+
+        /* Карточка тура */
+        .tour-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tour-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        .tour-card .card-img-placeholder {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .tour-card .card-body {
+            padding: 16px;
+        }
+        .tour-card .tour-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ff6b00;
+        }
+        .tour-card .tour-info {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
@@ -35,7 +149,7 @@
                         <a class="nav-link" href="{% url 'core:home' %}">Главная</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" href="#">Каталог</a>
+                        <a class="nav-link" href="{% url 'catalog:tour_list' %}">Каталог</a>
                     </li>
                     <!-- Ссылка «Мои брони» — только для клиентов -->
                     {% if user.is_authenticated and user.role == 'client' %}
@@ -49,7 +163,7 @@
                         <a class="nav-link" href="{% url 'accounts:profile' %}#agent">Панель агента</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" href="#">Управление турами</a>
+                        <a class="nav-link" href="{% url 'catalog:my_tours' %}">Управление турами</a>
                     </li>
                     {% endif %}
                     <!-- Ссылка «Админ-панель» — для администраторов -->
@@ -96,7 +210,7 @@
     {% endif %}
 
     <!-- Основное содержимое -->
-    <main class="container mt-4">
+    <main>
         {% block content %}{% endblock %}
     </main>
 

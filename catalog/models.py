@@ -5,16 +5,7 @@ from django.core.exceptions import ValidationError
 from accounts.models import User
 
 
-# =============================================================================
-# Справочники (категории)
-# =============================================================================
-
-
 class Country(models.Model):
-    """
-    Страна — справочник стран, куда отправляются туры.
-    """
-
     name = models.CharField(
         max_length=100,
         unique=True,
@@ -30,11 +21,6 @@ class Country(models.Model):
 
 
 class Hotel(models.Model):
-    """
-    Отель — гостиница, привязанная к конкретной стране.
-    Поле stars хранит рейтинг от 1 до 5 звёзд.
-    """
-
     name = models.CharField(
         max_length=200,
         verbose_name="Название отеля",
@@ -48,7 +34,7 @@ class Hotel(models.Model):
     )
     country = models.ForeignKey(
         Country,
-        on_delete=models.PROTECT,  # Нельзя удалить страну, если есть отели
+        on_delete=models.PROTECT,
         verbose_name="Страна",
         related_name="hotels",
     )
@@ -62,10 +48,6 @@ class Hotel(models.Model):
 
 
 class MealType(models.Model):
-    """
-    Тип питания — справочник вариантов питания в отеле.
-    """
-
     name = models.CharField(
         max_length=100,
         unique=True,
@@ -80,16 +62,7 @@ class MealType(models.Model):
         return self.name
 
 
-# =============================================================================
-# Туры
-# =============================================================================
-
-
 class Tour(models.Model):
-    """
-    Тур — основное предложение туристической фирмы.
-    Содержит информацию о стране, отеле, типе питания, цене и датах.
-    """
 
     title = models.CharField(
         max_length=255,
@@ -142,31 +115,17 @@ class Tour(models.Model):
     class Meta:
         verbose_name = "Тур"
         verbose_name_plural = "Туры"
-        # Сортировка по дате создания (новые первыми)
         ordering = ["-created_at"]
 
     def __str__(self):
         return self.title
 
     def clean(self):
-        """
-        Валидация данных перед сохранением.
-        - available_to не может быть раньше available_from.
-        - Цена должна быть больше нуля.
-        """
         super().clean()
-
         if self.available_from and self.available_to:
             if self.available_to < self.available_from:
                 raise ValidationError(
-                    {
-                        "available_to": (
-                            "Дата окончания не может быть раньше даты начала"
-                        )
-                    }
+                    {"available_to": "Дата окончания не может быть раньше даты начала"}
                 )
-
         if self.price and self.price <= 0:
-            raise ValidationError(
-                {"price": "Цена должна быть больше нуля"}
-            )
+            raise ValidationError({"price": "Цена должна быть больше нуля"})

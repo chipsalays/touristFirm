@@ -3,21 +3,102 @@
 {% block title %}Главная — TurFirm{% endblock %}
 
 {% block content %}
-<div class="text-center py-5">
-    <h1 class="display-4">Добро пожаловать в TurFirm</h1>
-    <p class="lead">
-        Туристическое веб-приложение для поиска и бронирования туров.
-    </p>
-    <hr class="my-4">
-    <p>
-        {% if user.is_authenticated %}
-            Вы вошли как <strong>{{ user.username }}</strong> ({{ user.get_role_display }}).
-            <a href="{% url 'accounts:profile' %}" class="btn btn-primary mt-3">Перейти в профиль</a>
-        {% else %}
-            Зарегистрируйтесь или войдите, чтобы начать бронирование.
-            <a href="{% url 'accounts:register' %}" class="btn btn-primary mt-3">Регистрация</a>
-            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary mt-3">Войти</a>
-        {% endif %}
-    </p>
+<!-- Hero-баннер -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">Найдите свой идеальный тур</h1>
+        <p class="lead mb-0">Более 1000 направлений по лучшим ценам</p>
+    </div>
+</section>
+
+<!-- Форма поиска туров -->
+<div class="container">
+    <div class="search-form-card">
+        <form>
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Откуда</label>
+                    <select class="form-select">
+                        <option selected>Москва</option>
+                        <option>Санкт-Петербург</option>
+                        <option>Екатеринбург</option>
+                        <option>Новосибирск</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Куда</label>
+                    <select class="form-select">
+                        <option selected>Страна</option>
+                        {% for country in countries %}
+                        <option>{{ country.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label">Даты вылета</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label">Ночей</label>
+                    <select class="form-select">
+                        <option>7 ночей</option>
+                        <option>5 ночей</option>
+                        <option>10 ночей</option>
+                        <option>14 ночей</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label">Туристы</label>
+                    <select class="form-select">
+                        <option>2 взрослых</option>
+                        <option>1 взрослый</option>
+                        <option>2 взрослых + 1 ребёнок</option>
+                        <option>2 взрослых + 2 ребёнка</option>
+                    </select>
+                </div>
+                <div class="col-lg-12 text-center mt-3">
+                    <button type="submit" class="btn btn-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                        </svg>
+                        ИСКАТЬ
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
 </div>
+
+<!-- Секция с турами -->
+<section class="tour-section">
+    <div class="container">
+        <h2>Успей за ценой</h2>
+        <div class="row g-4">
+            {% for tour in tours %}
+            <div class="col-lg-3 col-md-6">
+                <div class="card tour-card h-100">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #90e0ef, #0077b6);">
+                        🏖️
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ tour.title }}</h5>
+                        <p class="tour-info mb-1">
+                            <strong>{{ tour.country.name }}</strong>
+                        </p>
+                        <p class="tour-info mb-1">{{ tour.hotel.name }}</p>
+                        <p class="tour-info mb-2">{{ tour.meal_type.name }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="tour-price">{{ tour.price }} ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">Туры пока не добавлены. Добавьте их через админ-панель.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endblock %}
