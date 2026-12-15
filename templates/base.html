@@ -169,7 +169,7 @@
                     <!-- Ссылка «Админ-панель» — для администраторов -->
                     {% if user.is_authenticated and user.role == 'admin' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="/admin/">Админ-панель</a>
+                        <a class="nav-link" href="{% url 'adminpanel:user_list' %}">Админ-панель</a>
                     </li>
                     {% endif %}
                 </ul>

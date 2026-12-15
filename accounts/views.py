@@ -1,10 +1,10 @@
-from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect
 from django.contrib import messages
 
 
 def register(request):
+    submitted = False
     if request.method == "POST":
         form = UserCreationForm(request.POST)
         if form.is_valid():
@@ -13,10 +13,11 @@ def register(request):
             user.save()
             messages.success(request, "Регистрация прошла успешно! Войдите в систему.")
             return redirect("accounts:login")
+        submitted = True
     else:
         form = UserCreationForm()
 
-    return render(request, "registration/register.html", {"form": form})
+    return render(request, "registration/register.html", {"form": form, "submitted": submitted})
 
 
 def profile(request):
