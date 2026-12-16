@@ -9,16 +9,16 @@ from .forms import TourForm
 
 
 def tour_list(request):
-    """Публичный каталог активных туров с фильтрами."""
     tours = Tour.objects.filter(is_active=True)
 
-    # Фильтры
     country_id = request.GET.get("country")
     meal_id = request.GET.get("meal")
     price_from = request.GET.get("price_from")
     price_to = request.GET.get("price_to")
     search = request.GET.get("search")
+    sort_by = request.GET.get("sort", "-created_at")
 
+    # Фильтры
     if country_id:
         tours = tours.filter(country_id=country_id)
     if meal_id:
@@ -30,12 +30,29 @@ def tour_list(request):
     if search:
         tours = tours.filter(title__icontains=search)
 
+    tours = tours.order_by(sort_by)
+
     countries = Country.objects.all()
     meals = MealType.objects.all()
 
     paginator = Paginator(tours, 9)
     page_number = request.GET.get("page", 1)
     page_obj = paginator.get_page(page_number)
+
+    sort_options = {
+        "-created_at": "Сначала новые",
+        "created_at": "Сначала старые",
+        "price": "Цена ↑",
+        "-price": "Цена ↓",
+    }
+
+    # Определяем выбранные значения для подсветки в форме
+    selected_country = None
+    selected_meal = None
+    if country_id:
+        selected_country = int(country_id)
+    if meal_id:
+        selected_meal = int(meal_id)
 
     return render(request, "catalog/tour_list.html", {
         "page_obj": page_obj,
@@ -47,12 +64,15 @@ def tour_list(request):
             "price_from": price_from,
             "price_to": price_to,
             "search": search,
+            "sort": sort_by,
         },
+        "sort_options": sort_options,
+        "selected_country": selected_country,
+        "selected_meal": selected_meal,
     })
 
 
 def tour_detail(request, pk):
-    """Карточка тура."""
     tour = get_object_or_404(Tour, pk=pk)
     is_agent = request.user.is_authenticated and request.user.role in ("agent", "admin")
 
@@ -67,7 +87,6 @@ def tour_detail(request, pk):
 
 @role_required("agent", "admin")
 def tour_create(request):
-    """Создание тура (только для агентов и админов)."""
     if request.method == "POST":
         form = TourForm(request.POST)
         if form.is_valid():
@@ -84,7 +103,6 @@ def tour_create(request):
 
 @role_required("agent", "admin")
 def tour_edit(request, pk):
-    """Редактирование тура."""
     tour = get_object_or_404(Tour, pk=pk)
     if request.method == "POST":
         form = TourForm(request.POST, instance=tour)
@@ -100,7 +118,6 @@ def tour_edit(request, pk):
 
 @role_required("agent", "admin")
 def tour_toggle(request, pk):
-    """Переключение is_active (снять/вернуть с продажи)."""
     tour = get_object_or_404(Tour, pk=pk)
     tour.is_active = not tour.is_active
     tour.save()
@@ -110,7 +127,6 @@ def tour_toggle(request, pk):
 
 
 def my_tours(request):
-    """Мои туры — список туров текущего агента."""
     if not request.user.is_authenticated or request.user.role not in ("agent", "admin"):
         return redirect("core:home")
     tours = Tour.objects.filter(created_by=request.user).order_by("-created_at")

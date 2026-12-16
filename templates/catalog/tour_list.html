@@ -4,7 +4,19 @@
 
 {% block content %}
 <div class="container tour-section">
-    <h2 class="mb-4">Каталог туров</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Каталог туров</h2>
+        <div class="d-flex gap-2 align-items-center">
+            <label class="form-label mb-0 small">Сортировка:</label>
+            <select class="form-select form-select-sm" style="width: auto;" onchange="location=this.value">
+                {% for key, label in sort_options.items %}
+                <option value="?sort={{ key }}{% for fk, fv in filters.items %}{% if fk != 'sort' and fv %}&{{ fk }}={{ fv }}{% endif %}{% endfor %}" {% if filters.sort == key %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
 
     <!-- Форма фильтров -->
     <div class="card mb-4 shadow-sm">
@@ -16,7 +28,7 @@
                         <select name="country" class="form-select">
                             <option value="">Все страны</option>
                             {% for country in countries %}
-                            <option value="{{ country.pk }}" {% if filters.country == country.pk|stringformat:"d" %}selected{% endif %}>
+                            <option value="{{ country.pk }}" {% if selected_country == country.pk %}selected{% endif %}>
                                 {{ country.name }}
                             </option>
                             {% endfor %}
@@ -27,7 +39,7 @@
                         <select name="meal" class="form-select">
                             <option value="">Все типы</option>
                             {% for meal in meals %}
-                            <option value="{{ meal.pk }}" {% if filters.meal == meal.pk|stringformat:"d" %}selected{% endif %}>
+                            <option value="{{ meal.pk }}" {% if selected_meal == meal.pk %}selected{% endif %}>
                                 {{ meal.name }}
                             </option>
                             {% endfor %}
