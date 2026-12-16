@@ -78,6 +78,17 @@
                         {% endif %}
                     </div>
                     {% endif %}
+
+                    {% if booking.voucher %}
+                    <hr>
+                    <h5 class="fw-bold mt-3">Ваучер</h5>
+                    <div class="d-flex gap-2 align-items-center">
+                        <span class="badge bg-success">Загружен</span>
+                        <a href="{% url 'booking:download_voucher' booking.pk %}" class="btn btn-sm btn-outline-primary">
+                            Скачать ваучер
+                        </a>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -99,6 +110,12 @@
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title fw-bold mb-3">Действия агента</h5>
+                    <form method="post" action="{% url 'booking:upload_voucher' booking.pk %}" enctype="multipart/form-data" class="mb-3">
+                        {% csrf_token %}
+                        <label class="form-label small">Загрузить ваучер</label>
+                        <input type="file" name="voucher" class="form-control form-control-sm mb-2" accept=".pdf,.docx">
+                        <button type="submit" class="btn btn-sm btn-outline-primary w-100">Загрузить</button>
+                    </form>
                     {% if booking.status == 'created' %}
                     <form method="post" action="{% url 'booking:agent_change_status' booking.pk %}" class="mb-2">
                         {% csrf_token %}

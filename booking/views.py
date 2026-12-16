@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
+from django.http import FileResponse
+from django.core.exceptions import ValidationError
 from django.conf import settings
 import uuid
 
@@ -9,16 +11,11 @@ from core.decorators import role_required
 from catalog.models import Tour
 from booking.models import Booking, Payment
 from booking.services.status_machine import StatusMachine
-
-
-# =============================================================================
-# Бронирование для клиента
-# =============================================================================
+from booking.services.notifications import send_status_email
 
 
 @login_required
 def booking_create(request, tour_id):
-    """Создание брони для клиента."""
     tour = get_object_or_404(Tour, pk=tour_id)
 
     if not tour.is_active:
@@ -44,17 +41,14 @@ def booking_create(request, tour_id):
 
 @login_required
 def my_bookings(request):
-    """Мои брони — список броней текущего клиента."""
     bookings = Booking.objects.filter(user=request.user).order_by("-created_at")
     return render(request, "booking/my_bookings.html", {"bookings": bookings})
 
 
 @login_required
 def booking_detail(request, pk):
-    """Детали брони (владелец, агент, админ)."""
     booking = get_object_or_404(Booking, pk=pk)
 
-    # Владелец брони, агент или админ
     is_owner = booking.user == request.user
     is_agent = request.user.role in ("agent", "admin")
 
@@ -71,7 +65,6 @@ def booking_detail(request, pk):
 
 @login_required
 def booking_cancel(request, pk):
-    """Отмена брони клиентом (только created и pending)."""
     booking = get_object_or_404(Booking, pk=pk)
 
     if booking.user != request.user:
@@ -83,18 +76,55 @@ def booking_cancel(request, pk):
         return redirect("booking:booking_detail", pk=pk)
 
     StatusMachine.transition(booking, "cancelled", request.user)
+    send_status_email(booking)
     messages.success(request, "Бронь отменена")
     return redirect("booking:my_bookings")
 
 
-# =============================================================================
-# Панель агента
-# =============================================================================
+@login_required
+def download_voucher(request, pk):
+    booking = get_object_or_404(Booking, pk=pk)
+
+    is_owner = booking.user == request.user
+    is_agent = request.user.role in ("agent", "admin")
+
+    if not is_owner and not is_agent:
+        return render(request, "403.html", status=403)
+
+    if not booking.voucher:
+        messages.error(request, "Ваучер ещё не загружен")
+        return redirect("booking:booking_detail", pk=pk)
+
+    return FileResponse(
+        booking.voucher.open("rb"),
+        as_attachment=True,
+        filename=booking.voucher.name.split("/")[-1],
+    )
+
+
+@role_required("agent", "admin")
+def upload_voucher(request, pk):
+    booking = get_object_or_404(Booking, pk=pk)
+
+    if request.method == "POST":
+        voucher = request.FILES.get("voucher")
+        if not voucher:
+            messages.error(request, "Выберите файл")
+        elif not voucher.name.endswith((".pdf", ".docx")):
+            messages.error(request, "Разрешены только .pdf и .docx")
+        elif voucher.size > 5 * 1024 * 1024:
+            messages.error(request, "Размер файла не может превышать 5 МБ")
+        else:
+            booking.voucher = voucher
+            booking.save()
+            messages.success(request, "Ваучер загружен")
+            return redirect("booking:booking_detail", pk=pk)
+
+    return redirect("booking:booking_detail", pk=pk)
 
 
 @role_required("agent", "admin")
 def agent_bookings(request):
-    """Все брони с фильтром по статусу."""
     status = request.GET.get("status")
     bookings = Booking.objects.all().select_related("user", "tour")
 
@@ -109,14 +139,14 @@ def agent_bookings(request):
 
 @role_required("agent", "admin")
 def agent_change_status(request, pk):
-    """Смена статуса брони через StatusMachine."""
     booking = get_object_or_404(Booking, pk=pk)
     to_status = request.POST.get("status")
 
     try:
         StatusMachine.transition(booking, to_status, request.user)
+        send_status_email(booking)
         messages.success(request, "Статус изменён на '%s'" % booking.get_status_display())
-    except ValidationError as e:
+    except Exception as e:
         messages.error(request, str(e))
 
     return redirect("booking:agent_bookings")
@@ -124,16 +154,13 @@ def agent_change_status(request, pk):
 
 @role_required("agent", "admin")
 def agent_pay(request, pk):
-    """Имитация оплаты: создаёт Payment и переводит бронь в paid."""
     booking = get_object_or_404(Booking, pk=pk)
 
-    # Проверяем, что бронь в статусе confirmed
     if booking.status != "confirmed":
         messages.error(request, "Можно оплатить только подтверждённые брони")
         return redirect("booking:agent_bookings")
 
     try:
-        # Создаём платёж
         Payment.objects.create(
             booking=booking,
             amount=booking.total_price,
@@ -141,11 +168,17 @@ def agent_pay(request, pk):
             transaction_id="TXN-" + uuid.uuid4().hex[:8].upper(),
             paid_at=timezone.now(),
         )
-
-        # Переводим бронь в paid
         StatusMachine.transition(booking, "paid", request.user)
+        send_status_email(booking)
         messages.success(request, "Оплата проведена")
-    except ValidationError as e:
+    except Exception as e:
         messages.error(request, str(e))
 
     return redirect("booking:agent_bookings")
+
+
+def my_tours(request):
+    if not request.user.is_authenticated or request.user.role not in ("agent", "admin"):
+        return redirect("core:home")
+    tours = Tour.objects.filter(created_by=request.user).order_by("-created_at")
+    return render(request, "catalog/my_tours.html", {"tours": tours})

@@ -31,61 +31,36 @@ class StatusMachine:
 
     @staticmethod
     def transition(booking, to_status, user):
-        """
-        Выполняет переход бронирования в новый статус.
-
-        Аргументы:
-            booking — объект Booking.
-            to_status — целевой статус (строка).
-            user — пользователь, выполняющий действие.
-
-        Возвращает:
-            Booking — обновлённый объект.
-
-        Raises:
-            ValidationError — если переход запрещён или у пользователя нет прав.
-        """
         from_status = booking.status
 
-        # Проверяем, что переход вообще разрешён
         if not StatusMachine.can_transition(from_status, to_status):
             raise ValidationError(
-                f"Нельзя перевести бронь из '{from_status}' в '{to_status}'"
+                "Нельзя перевести бронь из '%s' в '%s'" % (from_status, to_status)
             )
 
-        # Проверяем права пользователя
         StatusMachine._check_permissions(booking, to_status, user)
 
-        # Выполняем переход
         booking.status = to_status
         booking.save()
 
-        # Логируем действие
-        logger.info(
-            "Бронь #%d: %s (%s) изменил статус с '%s' на '%s'",
-            booking.pk,
-            user.username,
-            user.role,
-            from_status,
-            to_status,
-        )
+        # Отправляем письмо после сохранения (не внутри транзакции)
+        try:
+            from booking.services.notifications import send_status_email
+            send_status_email(booking)
+        except Exception:
+            logger.exception("Ошибка отправки письма для брони #%d", booking.pk)
 
         return booking
 
     @staticmethod
     def _check_permissions(booking, to_status, user):
-        """Проверяет, имеет ли пользователь право на действие."""
-        # Агент и админ могут делать всё
         if user.role in ("agent", "admin"):
             return
 
-        # Клиент может только отменить свою бронь или отправить на рассмотрение
         if to_status == "cancelled" and booking.user == user:
             return
 
-        # Клиент может отправить бронь в pending (запрос на подтверждение)
         if to_status == "pending" and booking.user == user:
             return
 
-        # Остальные действия — только для агента/админа
         raise ValidationError("У вас нет прав для этого действия")

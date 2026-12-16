@@ -1,5 +1,7 @@
 from django.db import models
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 
 from accounts.models import User
 
@@ -44,6 +46,15 @@ class Booking(models.Model):
         auto_now=True,
         verbose_name="Дата обновления",
     )
+    voucher = models.FileField(
+        upload_to="vouchers/",
+        blank=True,
+        null=True,
+        validators=[
+            FileExtensionValidator(allowed_extensions=["pdf", "docx"]),
+        ],
+        verbose_name="Ваучер",
+    )
 
     class Meta:
         verbose_name = "Бронирование"
@@ -52,6 +63,14 @@ class Booking(models.Model):
 
     def __str__(self):
         return "Booking #%d - %s (%s)" % (self.pk, self.user.username, self.get_status_display())
+
+    def clean(self):
+        if self.voucher and self.voucher.size and self.voucher.size > 5 * 1024 * 1024:
+            raise ValidationError({"voucher": "Размер файла не может превышать 5 МБ"})
+        if self.voucher:
+            ext = self.voucher.name.rsplit(".", 1)[-1].lower()
+            if ext not in ("pdf", "docx"):
+                raise ValidationError({"voucher": "Разрешены только файлы .pdf и .docx"})
 
 
 class Payment(models.Model):
