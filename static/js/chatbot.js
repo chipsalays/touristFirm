@@ -5,16 +5,61 @@ document.addEventListener("DOMContentLoaded", function () {
     var chatInput = document.getElementById("chatbot-input");
     var chatMessages = document.getElementById("chatbot-messages");
     var chatSend = document.getElementById("chatbot-send");
+    var chatClose = document.getElementById("chatbot-close");
 
     if (!chatBtn || !chatWindow) return;
 
     // Открыть/закрыть чат
     chatBtn.addEventListener("click", function () {
-        chatWindow.classList.toggle("d-none");
-        if (!chatWindow.classList.contains("d-none")) {
+        if (chatWindow.style.display === "none" || chatWindow.style.display === "") {
+            chatWindow.style.display = "flex";
+        } else {
+            chatWindow.style.display = "none";
+        }
+        if (chatWindow.style.display === "flex") {
             chatInput.focus();
         }
     });
+
+    if (chatClose) {
+        chatClose.addEventListener("click", function () {
+            chatWindow.style.display = "none";
+        });
+    }
+
+    // Быстрые кнопки
+    var quickQuestions = [
+        { text: "🔥 Горячие туры", query: "горячие туры" },
+        { text: "🌍 Топ направлений", query: "топ направлений" },
+        { text: "💰 Цены", query: "цены" },
+        { text: "📋 Как забронировать", query: "как забронировать" },
+        { text: "🔄 Возврат", query: "возврат" },
+    ];
+
+    var quickContainer = document.createElement("div");
+    quickContainer.className = "chat-quick-buttons";
+    quickContainer.style.cssText = "padding: 8px; display: flex; flex-wrap: wrap; gap: 4px; border-top: 1px solid #e9ecef;";
+
+    quickQuestions.forEach(function (q) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm btn-outline-primary";
+        btn.style.cssText = "font-size: 0.75rem; padding: 2px 8px; white-space: nowrap;";
+        btn.textContent = q.text;
+        btn.addEventListener("click", function () {
+            addMessage(q.text, "user");
+            setTimeout(function () {
+                addMessage(getBotReply(q.query), "bot");
+            }, 300);
+        });
+        quickContainer.appendChild(btn);
+    });
+
+    // Вставить перед полем ввода
+    var chatInputDiv = document.querySelector(".chatbot-input");
+    if (chatInputDiv) {
+        chatInputDiv.parentNode.insertBefore(quickContainer, chatInputDiv);
+    }
 
     // Отправить сообщение
     function sendMessage() {
@@ -30,10 +75,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 300);
     }
 
-    chatSend.addEventListener("click", sendMessage);
-    chatInput.addEventListener("keypress", function (e) {
-        if (e.key === "Enter") sendMessage();
-    });
+    if (chatSend) {
+        chatSend.addEventListener("click", sendMessage);
+    }
+    if (chatInput) {
+        chatInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") sendMessage();
+        });
+    }
 
     function addMessage(text, sender) {
         var div = document.createElement("div");
@@ -46,8 +95,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function getBotReply(text) {
         var lower = text.toLowerCase();
 
+        if (lower.indexOf("горяч") !== -1 || lower.indexOf("топ") !== -1 || lower.indexOf("популярн") !== -1) {
+            return "Сейчас самые популярные направления: Турция (Rixos Premium, Maxx Royal), Египет (Hilton Sharm Beach), ОАЭ (Atlantis The Palm). Цены от 48 000 до 180 000 ₽.";
+        }
         if (lower.indexOf("цена") !== -1 || lower.indexOf("стоим") !== -1 || lower.indexOf("сколько") !== -1) {
-            return "Цены на туры от 48 000 до 180 000 рублей. Всё зависит от страны, отеля и длительности. Посмотрите каталог туров на главной странице!";
+            return "Цены на туры от 48 000 до 180 000 рублей. Всё зависит от страны, отеля и длительности. Посмотрите каталог туров!";
         }
         if (lower.indexOf("стран") !== -1 || lower.indexOf("куда") !== -1 || lower.indexOf("направлен") !== -1) {
             return "Мы предлагаем туры в Турцию, Египет, Таиланд, ОАЭ, Мальдивы, Кубу, Грецию, Италию и другие страны!";
@@ -58,11 +110,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (lower.indexOf("оплат") !== -1 || lower.indexOf("плат") !== -1) {
             return "Оплата производится после подтверждения брони агентом. Вы можете оплатить тур в панели агента.";
         }
-        if (lower.indexOf("брон") !== -1 || lower.indexOf("заказ") !== -1) {
-            return "Чтобы забронировать тур, выберите его в каталоге и нажмите кнопку «Забронировать». Статус будет: создана → на рассмотрении → подтверждена → оплачена.";
+        if (lower.indexOf("брон") !== -1 || lower.indexOf("заказ") !== -1 || lower.indexOf("оформ") !== -1) {
+            return "Чтобы забронировать тур: 1) Выберите тур в каталоге. 2) Нажмите «Забронировать». 3) Агент подтвердит и отметит оплату.";
+        }
+        if (lower.indexOf("возврат") !== -1 || lower.indexOf("отмен") !== -1 || lower.indexOf("вернуть") !== -1) {
+            return "Клиент может отменить бронь со статусом «на рассмотрении» или «создана». Для этого зайдите в «Мои брони» и нажмите «Отменить».";
         }
         if (lower.indexOf("ваучер") !== -1 || lower.indexOf("документ") !== -1) {
-            return "После оплаты агент загружает для вас ваучер в формате PDF или DOCX. Вы сможете скачать его из раздела «Мои брони».";
+            return "После оплаты агент загружает ваучер в формате PDF или DOCX. Скачать его можно в разделе «Мои брони».";
         }
         if (lower.indexOf("привет") !== -1 || lower.indexOf("здравств") !== -1 || lower.indexOf("добрый") !== -1) {
             return "Здравствуйте! Я бот турфирмы TurFirm. Спрашивайте о турах, ценах, бронировании или оплате!";
@@ -76,8 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (lower.indexOf("дата") !== -1 || lower.indexOf("когда") !== -1 || lower.indexOf("месяц") !== -1) {
             return "Туры доступны с мая по декабрь 2026 года. Точные даты указаны на странице каждого тура.";
         }
-        if (lower.indexOf("help") !== -1 || lower.indexOf("помощ") !== -1 || lower.indexOf("что ты умеешь") !== -1) {
-            return "Я могу ответить на вопросы о: ценах, странах, питании, бронировании, оплате, ваучерах, отелях и датах туров. Просто спросите!";
+        if (lower.indexOf("помощ") !== -1 || lower.indexOf("что ты умеешь") !== -1) {
+            return "Я могу ответить на вопросы о: ценах, странах, питании, бронировании, оплате, ваучерах, отелях, датах и возврате. Просто спросите!";
         }
 
         return "Извините, я пока не знаю, как ответить на этот вопрос. Попробуйте спросить о ценах, странах, бронировании или отелях.";

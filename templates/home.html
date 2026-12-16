@@ -14,47 +14,37 @@
 <!-- Форма поиска туров -->
 <div class="container">
     <div class="search-form-card">
-        <form>
+        <form method="get" action="{% url 'catalog:tour_list' %}">
             <div class="row g-3 align-items-end">
                 <div class="col-lg-3 col-md-6">
-                    <label class="form-label">Откуда</label>
-                    <select class="form-select">
-                        <option selected>Москва</option>
-                        <option>Санкт-Петербург</option>
-                        <option>Екатеринбург</option>
-                        <option>Новосибирск</option>
+                    <label class="form-label">Куда</label>
+                    <select name="country" class="form-select">
+                        <option value="">Все страны</option>
+                        {% for country in countries %}
+                        <option value="{{ country.pk }}">{{ country.name }}</option>
+                        {% endfor %}
                     </select>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <label class="form-label">Куда</label>
-                    <select class="form-select">
-                        <option selected>Страна</option>
-                        {% for country in countries %}
-                        <option>{{ country.name }}</option>
+                    <label class="form-label">Тип питания</label>
+                    <select name="meal" class="form-select">
+                        <option value="">Все типы</option>
+                        {% for meal in meals %}
+                        <option value="{{ meal.pk }}">{{ meal.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-4">
-                    <label class="form-label">Даты вылета</label>
-                    <input type="date" class="form-control">
+                    <label class="form-label">Цена от</label>
+                    <input type="number" name="price_from" class="form-control" min="0" placeholder="от">
                 </div>
                 <div class="col-lg-2 col-md-4">
-                    <label class="form-label">Ночей</label>
-                    <select class="form-select">
-                        <option>7 ночей</option>
-                        <option>5 ночей</option>
-                        <option>10 ночей</option>
-                        <option>14 ночей</option>
-                    </select>
+                    <label class="form-label">Цена до</label>
+                    <input type="number" name="price_to" class="form-control" min="0" placeholder="до">
                 </div>
                 <div class="col-lg-2 col-md-4">
-                    <label class="form-label">Туристы</label>
-                    <select class="form-select">
-                        <option>2 взрослых</option>
-                        <option>1 взрослый</option>
-                        <option>2 взрослых + 1 ребёнок</option>
-                        <option>2 взрослых + 2 ребёнка</option>
-                    </select>
+                    <label class="form-label">Поиск</label>
+                    <input type="text" name="search" class="form-control" placeholder="Название тура">
                 </div>
                 <div class="col-lg-12 text-center mt-3">
                     <button type="submit" class="btn btn-search">
@@ -77,7 +67,7 @@
             {% for tour in tours %}
             <div class="col-lg-3 col-md-6">
                 <div class="card tour-card h-100">
-                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #90e0ef, #0077b6);">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #26A6A6, #7986CB);">
                         🏖️
                     </div>
                     <div class="card-body">
