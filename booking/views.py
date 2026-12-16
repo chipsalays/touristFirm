@@ -14,7 +14,7 @@ from booking.services.status_machine import StatusMachine
 from booking.services.notifications import send_status_email
 
 
-@login_required
+@login_required(login_url="accounts:login")
 def booking_create(request, tour_id):
     tour = get_object_or_404(Tour, pk=tour_id)
 
@@ -39,13 +39,13 @@ def booking_create(request, tour_id):
     return render(request, "booking/booking_form.html", {"tour": tour})
 
 
-@login_required
+@login_required(login_url="accounts:login")
 def my_bookings(request):
     bookings = Booking.objects.filter(user=request.user).order_by("-created_at")
     return render(request, "booking/my_bookings.html", {"bookings": bookings})
 
 
-@login_required
+@login_required(login_url="accounts:login")
 def booking_detail(request, pk):
     booking = get_object_or_404(Booking, pk=pk)
 
@@ -63,7 +63,7 @@ def booking_detail(request, pk):
     })
 
 
-@login_required
+@login_required(login_url="accounts:login")
 def booking_cancel(request, pk):
     booking = get_object_or_404(Booking, pk=pk)
 
@@ -81,7 +81,7 @@ def booking_cancel(request, pk):
     return redirect("booking:my_bookings")
 
 
-@login_required
+@login_required(login_url="accounts:login")
 def download_voucher(request, pk):
     booking = get_object_or_404(Booking, pk=pk)
 

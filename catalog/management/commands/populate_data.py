@@ -30,7 +30,7 @@ class Command(BaseCommand):
         # --- Страны ---
         countries_data = [
             "Турция", "Египет", "Таиланд", "ОАЭ", "Шри-Ланка",
-            "Мальдивы", "Мексика", "Куба", "Греция", "Италия",
+            "Мальдивы", "Мексика", "Куба", "Греция", "Италия", "Доминикана",
         ]
         countries = {}
         for name in countries_data:
@@ -220,7 +220,7 @@ class Command(BaseCommand):
                 defaults={
                     "country": data["country"],
                     "hotel": data["hotel"],
-                    "meal_type": meals[data["meal"]],
+                    "meal_type": data["meal"],
                     "price": data["price"],
                     "available_from": data["from"],
                     "available_to": data["to"],

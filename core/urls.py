@@ -5,6 +5,6 @@ from . import views
 app_name = "core"
 
 urlpatterns = [
-    # Главная страница
     path("", views.home, name="home"),
+    path("feedback/", views.feedback, name="feedback"),
 ]

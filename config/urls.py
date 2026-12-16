@@ -14,4 +14,5 @@ urlpatterns = [
     path("catalog/", include("catalog.urls")),
     path("booking/", include("booking.urls")),
     path("adminpanel/", include("adminpanel.urls")),
+    path("blog/", include("blog.urls")),
 ]
