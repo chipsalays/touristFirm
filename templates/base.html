@@ -52,6 +52,12 @@
         .navbar {
             background: #26A6A6 !important;
         }
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+        .navbar .nav-link:hover {
+            color: #fff !important;
+        }
         .navbar-brand {
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -278,6 +284,25 @@
         }
         footer a:hover {
             color: #26A6A6 !important;
+        }
+
+        /* Bootstrap компоненты */
+        .bg-light {
+            background-color: var(--bg-tertiary) !important;
+        }
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+        .alert {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .btn-close {
+            filter: invert(0);
+        }
+        [data-theme="dark"] .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
         }
     </style>
     {% block extra_css %}{% endblock %}

@@ -17,6 +17,7 @@ class BlogListViewTest(TestCase):
             content="Post content",
             status="published",
             author=self.agent,
+            country="kenia",
         )
         self.draft = Post.objects.create(
             title="Draft",
@@ -24,6 +25,7 @@ class BlogListViewTest(TestCase):
             content="Draft content",
             status="draft",
             author=self.agent,
+            country="танзания",
         )
 
     def test_published_posts_visible(self):
@@ -47,6 +49,7 @@ class BlogDetailViewTest(TestCase):
             content="Post content",
             status="published",
             author=self.agent,
+            country="юар",
         )
 
     def test_post_detail_page(self):
@@ -70,6 +73,7 @@ class BlogCreateViewTest(TestCase):
         response = self.client.post(reverse("blog:blog_create"), {
             "title": "New Post",
             "slug": "new-post",
+            "country": "kenia",
             "content": "New post content",
             "excerpt": "Short description",
             "status": "published",
@@ -87,6 +91,7 @@ class BlogEditViewTest(TestCase):
             content="Old content",
             status="published",
             author=self.agent,
+            country="египет",
         )
 
     def test_agent_can_edit_post(self):
@@ -94,6 +99,7 @@ class BlogEditViewTest(TestCase):
         response = self.client.post(reverse("blog:blog_edit", args=[self.post.pk]), {
             "title": "Updated Post",
             "slug": "old-post",
+            "country": "египет",
             "content": "Updated content",
             "excerpt": "",
             "status": "published",
@@ -112,6 +118,7 @@ class BlogDeleteViewTest(TestCase):
             content="Content",
             status="published",
             author=self.agent,
+            country="марокко",
         )
 
     def test_agent_can_delete_post(self):

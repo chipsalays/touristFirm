@@ -9,8 +9,27 @@ class Post(models.Model):
         ("published", "Опубликовано"),
     )
 
+    COUNTRY_CHOICES = (
+        ("kenia", "Кения"),
+        ("танзания", "Танзания"),
+        ("юар", "ЮАР"),
+        ("египет", "Египет"),
+        ("марокко", "Марокко"),
+        ("эфиопия", "Эфиопия"),
+        ("гана", "Гана"),
+        ("ботсвана", "Ботсвана"),
+        ("мадагаскар", "Мадагаскар"),
+        ("зумбия", "Замбия"),
+    )
+
     title = models.CharField("Заголовок", max_length=200)
     slug = models.SlugField("URL", max_length=200, unique=True)
+    country = models.CharField(
+        "Страна",
+        max_length=50,
+        choices=COUNTRY_CHOICES,
+        default="kenia",
+    )
     content = models.TextField("Содержание")
     excerpt = models.TextField("Краткое описание", blank=True)
     author = models.ForeignKey(
@@ -36,6 +55,22 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_country_display_emoji(self):
+        """Возвращает эмодзи-флаг для страны."""
+        flags = {
+            "kenia": "🇰🇪",
+            "танзания": "🇹🇿",
+            "юар": "🇿🇦",
+            "египет": "🇪🇬",
+            "марокко": "🇲🇦",
+            "эфиопия": "🇪🇹",
+            "гана": "🇬🇭",
+            "ботсвана": "🇧🇼",
+            "мадагаскар": "🇲🇬",
+            "зумбия": "🇿🇲",
+        }
+        return flags.get(self.country, "🌍")
 
     def save(self, *args, **kwargs):
         if self.status == "published" and not self.published_at:

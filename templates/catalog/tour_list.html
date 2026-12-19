@@ -47,15 +47,15 @@
                     </div>
                     <div class="col-md-2">
                         <label class="form-label">Цена от</label>
-                        <input type="number" name="price_from" class="form-control" value="{{ filters.price_from }}" min="0">
+                        <input type="number" name="price_from" class="form-control" value="{{ filters.price_from|default:'' }}" min="0">
                     </div>
                     <div class="col-md-2">
                         <label class="form-label">Цена до</label>
-                        <input type="number" name="price_to" class="form-control" value="{{ filters.price_to }}" min="0">
+                        <input type="number" name="price_to" class="form-control" value="{{ filters.price_to|default:'' }}" min="0">
                     </div>
                     <div class="col-md-2">
                         <label class="form-label">Поиск</label>
-                        <input type="text" name="search" class="form-control" value="{{ filters.search }}" placeholder="Название тура">
+                        <input type="text" name="search" class="form-control" value="{{ filters.search|default:'' }}" placeholder="Название тура">
                     </div>
                     <div class="col-12 text-end">
                         <button type="submit" class="btn btn-primary me-2">Применить</button>

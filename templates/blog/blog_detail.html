@@ -15,12 +15,20 @@
         <div class="col-lg-8">
             <div class="card shadow-sm">
                 <div class="card-body p-4">
+                    <span class="badge bg-info mb-3">{{ post.get_country_display_emoji }} {{ post.get_country_display }}</span>
                     <h2 class="fw-bold mb-3">{{ post.title }}</h2>
                     <p class="text-muted small mb-4">
                         Автор: {{ post.author.username }} · {{ post.published_at|date:"d.m.Y H:i" }}
                     </p>
+
+                    {% if post.excerpt %}
+                    <div class="alert alert-light border-start border-4 border-primary mb-4">
+                        <strong>Кратко:</strong> {{ post.excerpt }}
+                    </div>
+                    {% endif %}
+
                     <hr>
-                    <div class="post-content">
+                    <div class="post-content" style="line-height: 1.8;">
                         {{ post.content|linebreaks }}
                     </div>
                     <hr>

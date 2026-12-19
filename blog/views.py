@@ -11,9 +11,31 @@ from .forms import PostForm
 def blog_list(request):
     posts = Post.objects.filter(status="published").select_related("author")
     search = request.GET.get("search")
+    country = request.GET.get("country")
     if search:
         posts = posts.filter(title__icontains=search)
-    return render(request, "blog/blog_list.html", {"posts": posts})
+    if country:
+        posts = posts.filter(country=country)
+
+    country_flags = {
+        "kenia": "🇰🇪",
+        "танзания": "🇹🇿",
+        "юар": "🇿🇦",
+        "египет": "🇪🇬",
+        "марокко": "🇲🇦",
+        "эфиопия": "🇪🇹",
+        "гана": "🇬🇭",
+        "ботсвана": "🇧🇼",
+        "мадагаскар": "🇲🇬",
+        "зумбия": "🇿🇲",
+    }
+
+    return render(request, "blog/blog_list.html", {
+        "posts": posts,
+        "selected_country": country,
+        "post_country_choices": Post.COUNTRY_CHOICES,
+        "post_country_flags": country_flags,
+    })
 
 
 def blog_detail(request, slug):
