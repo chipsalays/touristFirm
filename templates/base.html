@@ -9,14 +9,40 @@
     <style>
         /* Цветовая палитра: Primary #26A6A6, Secondary #7986CB, Accent #FF6D00 */
 
+        /* Светлая тема (по умолчанию) */
+        :root,
+        [data-theme="light"] {
+            --bg-primary: #FAFAFA;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F5F5F5;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6c757d;
+            --border-color: #E9ECEF;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.12);
+        }
+
+        /* Тёмная тема */
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1E1E1E;
+            --bg-tertiary: #2C2C2C;
+            --text-primary: #E0E0E0;
+            --text-secondary: #B0B0B0;
+            --border-color: #3A3A3A;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(0, 0, 0, 0.5);
+        }
+
         html, body {
             height: 100%;
-            background: #FAFAFA;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
         }
         body {
             display: flex;
             flex-direction: column;
-            color: #1A1A1A;
         }
         main {
             flex: 1;
@@ -54,27 +80,31 @@
 
         /* Форма поиска туров */
         .search-form-card {
-            background: #fff;
+            background: var(--bg-secondary);
             border-radius: 16px;
             padding: 24px;
             margin-top: -60px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 8px 32px var(--shadow-color);
             position: relative;
             z-index: 10;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
         }
         .search-form-card .form-label {
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
-            color: #6c757d;
+            color: var(--text-secondary);
             margin-bottom: 4px;
         }
         .search-form-card .form-select,
         .search-form-card .form-control {
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
             border-radius: 8px;
             padding: 10px 12px;
             font-size: 0.95rem;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         .search-form-card .form-select:focus,
         .search-form-card .form-control:focus {
@@ -110,7 +140,7 @@
             font-weight: 700;
             font-size: 1.6rem;
             margin-bottom: 24px;
-            color: #1A1A1A;
+            color: var(--text-primary);
         }
 
         /* Карточка тура */
@@ -118,12 +148,13 @@
             border: none;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 12px var(--shadow-color);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s ease;
+            background: var(--bg-secondary);
         }
         .tour-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 8px 24px var(--shadow-hover);
         }
         .tour-card .card-img-placeholder {
             height: 180px;
@@ -142,7 +173,7 @@
         }
         .tour-card .tour-info {
             font-size: 0.85rem;
-            color: #6c757d;
+            color: var(--text-secondary);
         }
 
         /* Чат-бот */
@@ -166,13 +197,14 @@
             right: 1.5rem;
             width: 340px;
             height: 420px;
-            background: #fff;
+            background: var(--bg-secondary);
             border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 32px var(--shadow-hover);
             display: flex;
             flex-direction: column;
             z-index: 1060;
             overflow: hidden;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
         }
         .chatbot-header {
             background: #26A6A6;
@@ -197,8 +229,9 @@
             word-wrap: break-word;
         }
         .chat-bot {
-            background: #e9ecef;
+            background: var(--bg-tertiary);
             align-self: flex-start;
+            transition: background 0.3s ease;
         }
         .chat-user {
             background: #26A6A6;
@@ -207,16 +240,21 @@
         }
         .chatbot-input {
             padding: 8px;
-            border-top: 1px solid #dee2e6;
+            border-top: 1px solid var(--border-color);
             display: flex;
             gap: 4px;
+            background: var(--bg-secondary);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .chatbot-input input {
             flex: 1;
-            border: 1px solid #dee2e6;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             border-radius: 6px;
             padding: 6px 10px;
             font-size: 0.9rem;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         .chatbot-input input:focus {
             outline: none;
@@ -226,6 +264,20 @@
             font-size: 0.75rem;
             padding: 2px 8px;
             border-radius: 12px;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--bg-tertiary) !important;
+            color: var(--text-secondary) !important;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        footer a {
+            color: var(--text-secondary) !important;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #26A6A6 !important;
         }
     </style>
     {% block extra_css %}{% endblock %}
@@ -270,6 +322,12 @@
                     {% endif %}
                 </ul>
                 <ul class="navbar-nav">
+                    <!-- Кнопка переключения темы -->
+                    <li class="nav-item me-2">
+                        <button class="btn btn-link nav-link p-0 text-light" id="theme-toggle" title="Переключить тему">
+                            <span id="theme-icon">🌙</span>
+                        </button>
+                    </li>
                     {% if user.is_authenticated %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'accounts:profile' %}">Профиль</a>
@@ -349,5 +407,55 @@
         </div>
     </div>
     <script src="/static/js/chatbot.js"></script>
+
+    <!-- Переключение темы -->
+    <script>
+        (function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const STORAGE_KEY = 'turfirm-theme';
+
+            // Загрузка сохранённой темы
+            function getSavedTheme() {
+                return localStorage.getItem(STORAGE_KEY);
+            }
+
+            // Применение темы
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    themeIcon.textContent = '☀️';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    themeIcon.textContent = '🌙';
+                }
+            }
+
+            // Инициализация темы
+            const savedTheme = getSavedTheme();
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else {
+                // Проверка системных настроек
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(prefersDark ? 'dark' : 'light');
+            }
+
+            // Переключение темы по клику
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(STORAGE_KEY, newTheme);
+                applyTheme(newTheme);
+            });
+
+            // Слушание системных изменений (если тема не была сохранена вручную)
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (!getSavedTheme()) {
+                    applyTheme(e.matches ? 'dark' : 'light');
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
