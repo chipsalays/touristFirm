@@ -77,13 +77,39 @@
                 <div class="card-body p-4 text-center">
                     <h3 class="tour-price mb-3">{{ tour.price }} ₽</h3>
                     <p class="text-muted mb-4">за человека</p>
-                    <a href="#" class="btn btn-search w-100" title="Бронирование доступно с дня 8">
-                        Забронировать
-                    </a>
-                    <small class="text-muted d-block mt-2">Функция бронирования будет доступна скоро</small>
+
+                    {% if user.is_authenticated %}
+                        {% if user.role == 'client' %}
+                            {% if tour.is_active and tour.available_to >= today %}
+                            <a href="{% url 'booking:booking_create' tour.pk %}" class="btn btn-search w-100">
+                                🛒 Купить тур
+                            </a>
+                            <small class="text-muted d-block mt-2">Бронирование с подтверждением</small>
+                            {% else %}
+                            <button class="btn btn-secondary w-100" disabled>Тур недоступен</button>
+                            {% endif %}
+                        {% elif user.role in 'agent admin' %}
+                            <p class="text-muted">Управление турами для агентов</p>
+                        {% else %}
+                            <p class="text-muted">Необходима регистрация</p>
+                            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary w-100">Войти</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="btn btn-search w-100">
+                            Войдите для бронирования
+                        </a>
+                        <small class="text-muted d-block mt-2">Регистрация бесплатна</small>
+                    {% endif %}
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+{% block extra_js %}
+<script>
+    // Передаём текущую дату в JS
+    window.CURRENT_DATE = "{{ today|date:'Y-m-d' }}";
+</script>
+{% endblock %}
 {% endblock %}

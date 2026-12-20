@@ -12,6 +12,7 @@ from catalog.models import Tour
 from booking.models import Booking, Payment
 from booking.services.status_machine import StatusMachine
 from booking.services.notifications import send_status_email
+from booking.forms import BookingForm, PaymentForm
 
 
 @login_required(login_url="accounts:login")
@@ -27,16 +28,27 @@ def booking_create(request, tour_id):
         return redirect("catalog:tour_detail", pk=tour.pk)
 
     if request.method == "POST":
-        booking = Booking.objects.create(
-            user=request.user,
-            tour=tour,
-            total_price=tour.price,
-            status="created",
-        )
-        messages.success(request, "Бронь создана! Статус: создана")
-        return redirect("booking:my_bookings")
+        form = BookingForm(request.POST)
+        if form.is_valid():
+            booking = Booking.objects.create(
+                user=request.user,
+                tour=tour,
+                total_price=tour.price * form.cleaned_data["guests"],
+                status="pending",
+            )
+            # Сохраняем данные клиента в сессии для оплаты
+            request.session["booking_id"] = booking.pk
+            request.session["booking_guests"] = form.cleaned_data["guests"]
+            request.session["booking_full_name"] = form.cleaned_data["full_name"]
+            messages.success(request, "Заявка отправлена! Ожидайте подтверждения.")
+            return redirect("booking:payment", pk=booking.pk)
+    else:
+        form = BookingForm()
 
-    return render(request, "booking/booking_form.html", {"tour": tour})
+    return render(request, "booking/booking_form.html", {
+        "tour": tour,
+        "form": form,
+    })
 
 
 @login_required(login_url="accounts:login")
@@ -56,10 +68,69 @@ def booking_detail(request, pk):
         messages.error(request, "Доступ запрещён")
         return redirect("core:home")
 
+    # Данные из сессии (если это недавняя бронь)
+    booking_guests = request.session.get("booking_guests")
+    booking_full_name = request.session.get("booking_full_name")
+
     return render(request, "booking/booking_detail.html", {
         "booking": booking,
         "is_owner": is_owner,
         "is_agent": is_agent,
+        "booking_guests": booking_guests,
+        "booking_full_name": booking_full_name,
+    })
+
+
+@login_required(login_url="accounts:login")
+def payment(request, pk):
+    """Фейковая оплата бронирования."""
+    booking = get_object_or_404(Booking, pk=pk)
+
+    # Проверяем что бронь создана текущим пользователем
+    if booking.user != request.user:
+        messages.error(request, "Доступ запрещён")
+        return redirect("booking:my_bookings")
+
+    # Проверяем что это последняя бронь в сессии
+    session_booking_id = request.session.get("booking_id")
+    if session_booking_id != str(pk):
+        messages.error(request, "Сессия бронирования истекла")
+        return redirect("booking:my_bookings")
+
+    if request.method == "POST":
+        form = PaymentForm(request.POST)
+        if form.is_valid():
+            payment_method = form.cleaned_data["payment_method"]
+
+            # Создаём фейковый платёж
+            try:
+                payment = Payment.objects.create(
+                    booking=booking,
+                    amount=booking.total_price,
+                    status="success",
+                    transaction_id="FAKE-" + uuid.uuid4().hex[:12].upper(),
+                    paid_at=timezone.now(),
+                )
+
+                # Переводим бронь в статус "оплачена"
+                StatusMachine.transition(booking, "paid", request.user)
+                send_status_email(booking)
+
+                # Очищаем сессию
+                request.session.pop("booking_id", None)
+                request.session.pop("booking_guests", None)
+                request.session.pop("booking_full_name", None)
+
+                messages.success(request, f"Оплата прошла успешно! Сумма: {booking.total_price} ₽")
+                return redirect("booking:my_bookings")
+            except Exception as e:
+                messages.error(request, f"Ошибка оплаты: {e}")
+    else:
+        form = PaymentForm()
+
+    return render(request, "booking/payment.html", {
+        "booking": booking,
+        "form": form,
     })
 
 

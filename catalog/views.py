@@ -2,6 +2,7 @@ from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.contrib import messages
+from django.utils import timezone
 
 from core.decorators import role_required
 from .models import Tour, Country, Hotel, MealType
@@ -82,6 +83,7 @@ def tour_detail(request, pk):
     return render(request, "catalog/tour_detail.html", {
         "tour": tour,
         "is_agent": is_agent,
+        "today": timezone.now().date(),
     })
 
 
