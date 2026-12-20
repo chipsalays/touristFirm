@@ -30,6 +30,12 @@ class Post(models.Model):
         choices=COUNTRY_CHOICES,
         default="kenia",
     )
+    image = models.ImageField(
+        "Изображение",
+        upload_to="blog/images/%Y/%m/",
+        blank=True,
+        null=True,
+    )
     content = models.TextField("Содержание")
     excerpt = models.TextField("Краткое описание", blank=True)
     author = models.ForeignKey(
