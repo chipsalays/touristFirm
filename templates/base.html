@@ -542,6 +542,18 @@
             background: var(--bg-secondary) !important;
             color: var(--text-secondary) !important;
         }
+
+        /* List group — тёмная тема */
+        [data-theme="dark"] .list-group-item {
+            background: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* Profile page — тёмная тема */
+        [data-theme="dark"] .card-title {
+            color: var(--text-primary) !important;
+        }
     </style>
     {% block extra_css %}{% endblock %}
     <link href="/static/css/responsive.css" rel="stylesheet">

@@ -23,16 +23,46 @@
         <!-- Ссылки в зависимости от роли -->
         <div class="mt-4">
             {% if user.role == 'client' %}
-            <div class="alert alert-info">
-                <a href="#" class="alert-link">Мои брони</a> — скоро будет доступно
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">🎫 Мои действия</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'booking:my_bookings' %}" class="btn btn-outline-primary btn-lg">
+                            🎫 Мои брони
+                        </a>
+                        <a href="{% url 'catalog:tour_list' %}" class="btn btn-primary btn-lg">
+                            🛒 Перейти в каталог
+                        </a>
+                    </div>
+                </div>
             </div>
             {% elif user.role == 'agent' %}
-            <div class="alert alert-info">
-                <a href="#" class="alert-link">Панель агента</a> — скоро будет доступно
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">📋 Панель агента</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'booking:agent_bookings' %}" class="btn btn-outline-primary btn-lg">
+                            📋 Все бронирования
+                        </a>
+                        <a href="{% url 'catalog:my_tours' %}" class="btn btn-primary btn-lg">
+                            🏖️ Управление турами
+                        </a>
+                    </div>
+                </div>
             </div>
             {% elif user.role == 'admin' %}
-            <div class="alert alert-info">
-                <a href="/admin/" class="alert-link">Админ-панель</a> — управление системой
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">⚙️ Панель администратора</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'adminpanel:user_list' %}" class="btn btn-outline-primary btn-lg">
+                            👥 Управление пользователями
+                        </a>
+                        <a href="/admin/" class="btn btn-primary btn-lg">
+                            🔧 Админ-панель Django
+                        </a>
+                    </div>
+                </div>
             </div>
             {% endif %}
         </div>
