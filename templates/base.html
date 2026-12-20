@@ -496,6 +496,52 @@
         .tour-card .tour-info {
             color: var(--text-secondary);
         }
+
+        /* Bootstrap card — тёмная тема */
+        [data-theme="dark"] .card {
+            background: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+        [data-theme="dark"] .card-body {
+            background: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+        }
+        [data-theme="dark"] .card-title a {
+            color: var(--text-primary) !important;
+        }
+        [data-theme="dark"] .card-title a:hover {
+            color: var(--brand-primary) !important;
+        }
+        [data-theme="dark"] .card .text-dark {
+            color: var(--text-primary) !important;
+        }
+
+        /* Alert light — тёмная тема */
+        [data-theme="dark"] .alert-light {
+            background: var(--bg-tertiary) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        /* HR — тёмная тема */
+        [data-theme="dark"] hr {
+            border-color: var(--border-color) !important;
+        }
+
+        /* Pagination — тёмная тема */
+        [data-theme="dark"] .page-link {
+            background: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+        [data-theme="dark"] .page-link:hover {
+            background: var(--bg-tertiary) !important;
+            color: var(--brand-primary) !important;
+        }
+        [data-theme="dark"] .page-item.disabled .page-link {
+            background: var(--bg-secondary) !important;
+            color: var(--text-secondary) !important;
+        }
     </style>
     {% block extra_css %}{% endblock %}
     <link href="/static/css/responsive.css" rel="stylesheet">
