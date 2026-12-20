@@ -17,7 +17,7 @@ class BlogListViewTest(TestCase):
             content="Post content",
             status="published",
             author=self.agent,
-            country="kenia",
+            country="turkey",
         )
         self.draft = Post.objects.create(
             title="Draft",
@@ -25,7 +25,7 @@ class BlogListViewTest(TestCase):
             content="Draft content",
             status="draft",
             author=self.agent,
-            country="танзания",
+            country="egypt",
         )
 
     def test_published_posts_visible(self):
@@ -49,7 +49,7 @@ class BlogDetailViewTest(TestCase):
             content="Post content",
             status="published",
             author=self.agent,
-            country="юар",
+            country="thailand",
         )
 
     def test_post_detail_page(self):
@@ -73,7 +73,7 @@ class BlogCreateViewTest(TestCase):
         response = self.client.post(reverse("blog:blog_create"), {
             "title": "New Post",
             "slug": "new-post",
-            "country": "kenia",
+            "country": "egypt",
             "content": "New post content",
             "excerpt": "Short description",
             "status": "published",
@@ -91,7 +91,7 @@ class BlogEditViewTest(TestCase):
             content="Old content",
             status="published",
             author=self.agent,
-            country="египет",
+            country="greece",
         )
 
     def test_agent_can_edit_post(self):
@@ -99,7 +99,7 @@ class BlogEditViewTest(TestCase):
         response = self.client.post(reverse("blog:blog_edit", args=[self.post.pk]), {
             "title": "Updated Post",
             "slug": "old-post",
-            "country": "египет",
+            "country": "greece",
             "content": "Updated content",
             "excerpt": "",
             "status": "published",
@@ -118,7 +118,7 @@ class BlogDeleteViewTest(TestCase):
             content="Content",
             status="published",
             author=self.agent,
-            country="марокко",
+            country="italy",
         )
 
     def test_agent_can_delete_post(self):

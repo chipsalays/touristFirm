@@ -11,29 +11,31 @@ from blog.models import Post
 from django.core.files import File
 
 country_colors = {
-    "kenia": ("#26A6A6", "#FF6D00"),
-    "танзания": ("#4CAF50", "#8BC34A"),
-    "юар": ("#FF6D00", "#FFD600"),
-    "египет": ("#D4A574", "#8B6914"),
-    "марокко": ("#FF6F61", "#4A148C"),
-    "эфиопия": ("#4CAF50", "#FFD600"),
-    "гана": ("#FF6D00", "#1B5E20"),
-    "ботсвана": ("#7986CB", "#FF6D00"),
-    "мадагаскар": ("#00BCD4", "#FF9800"),
-    "зумбия": ("#2196F3", "#4CAF50"),
+    "turkey": ("#26A6A6", "#7986CB"),
+    "egypt": ("#D4A574", "#8B6914"),
+    "thailand": ("#FF6D00", "#FFD600"),
+    "uae": ("#1B5E20", "#4CAF50"),
+    "srilanka": ("#FF6F61", "#4A148C"),
+    "maldives": ("#00BCD4", "#0097A7"),
+    "mexico": ("#E91E63", "#FF9800"),
+    "cuba": ("#2196F3", "#F44336"),
+    "greece": ("#1565C0", "#64B5F6"),
+    "italy": ("#2E7D32", "#81C784"),
+    "dominican": ("#FF6D00", "#00BCD4"),
 }
 
 flags = {
-    "kenia": "🇰🇪",
-    "танзания": "🇹🇿",
-    "юар": "🇿🇦",
-    "египет": "🇪🇬",
-    "марокко": "🇲🇦",
-    "эфиопия": "🇪🇹",
-    "гана": "🇬🇭",
-    "ботсвана": "🇧🇼",
-    "мадагаскар": "🇲🇬",
-    "зумбия": "🇿🇲",
+    "turkey": "🇹🇷",
+    "egypt": "🇪🇬",
+    "thailand": "🇹🇭",
+    "uae": "🇦🇪",
+    "srilanka": "🇱🇰",
+    "maldives": "🇲🇻",
+    "mexico": "🇲🇽",
+    "cuba": "🇨🇺",
+    "greece": "🇬🇷",
+    "italy": "🇮🇹",
+    "dominican": "🇩🇴",
 }
 
 updated = 0
@@ -54,7 +56,6 @@ for country, colors in country_colors.items():
         img = Image.new("RGB", (800, 400), color=c1)
         draw = ImageDraw.Draw(img)
 
-        # Градиент
         for y in range(400):
             t = y / 399.0
             r = int(c1[0] + (c2[0] - c1[0]) * t)
@@ -62,15 +63,12 @@ for country, colors in country_colors.items():
             b = int(c1[2] + (c2[2] - c1[2]) * t)
             draw.line([(0, y), (800, y)], fill=(r, g, b))
 
-        # Декоративные круги (белые полупрозрачные через смешение)
-        white = (255, 255, 255)
         light1 = tuple(min(c + 80, 255) for c in c1)
         draw.ellipse([100, 50, 300, 250], fill=light1)
         light2 = tuple(min(c + 80, 255) for c in c2)
         draw.ellipse([500, 150, 750, 380], fill=light2)
 
-        # Флаг
-        draw.text((350, 170), flags.get(country, "🌍"), fill=white, size=80)
+        draw.text((350, 170), flags.get(country, "🌍"), fill=(255, 255, 255), size=80)
 
         img.save("temp_blog_img.jpg", "JPEG", quality=90)
         with open("temp_blog_img.jpg", "rb") as f:
