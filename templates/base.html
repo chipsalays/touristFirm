@@ -20,18 +20,100 @@
             --border-color: #E9ECEF;
             --shadow-color: rgba(0, 0, 0, 0.08);
             --shadow-hover: rgba(0, 0, 0, 0.12);
+
+            /* Brand colors — светлая тема */
+            --brand-primary: #26A6A6;
+            --brand-primary-hover: #008A8A;
+            --brand-secondary: #7986CB;
+            --brand-accent: #FF6D00;
+            --brand-accent-hover: #E65100;
+            --navbar-bg: #26A6A6;
+            --hero-gradient-start: #26A6A6;
+            --hero-gradient-end: #7986CB;
+            --badge-info-bg: #00ACC1;
+            --badge-info-text: #fff;
+            --btn-primary-bg: #26A6A6;
+            --btn-primary-hover: #008A8A;
+            --btn-outline-primary-color: #26A6A6;
+            --btn-outline-primary-border: #26A6A6;
+            --btn-outline-primary-hover-bg: #26A6A6;
+            --btn-outline-primary-hover-text: #fff;
+            --chatbot-header-bg: #26A6A6;
+            --chatbot-user-bg: #26A6A6;
+            --input-focus-border: #26A6A6;
+            --alert-info-bg: #E0F7FA;
+            --alert-info-border: #00ACC1;
+            --alert-info-text: #006064;
+            --alert-warning-bg: #FFF3E0;
+            --alert-warning-border: #FF6D00;
+            --alert-warning-text: #E65100;
+            --alert-success-bg: #E8F5E9;
+            --alert-success-border: #4CAF50;
+            --alert-success-text: #1B5E20;
+            --alert-danger-bg: #FFEBEE;
+            --alert-danger-border: #F44336;
+            --alert-danger-text: #B71C1C;
+            --dropdown-bg: #FFFFFF;
+            --dropdown-border: #E9ECEF;
+            --dropdown-hover-bg: #F5F5F5;
+            --breadcrumb-bg: transparent;
+            --breadcrumb-text: #6c757d;
+            --breadcrumb-active: #26A6A6;
+            --card-img-placeholder-bg: linear-gradient(135deg, #26A6A6 0%, #7986CB 100%);
+            --navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
 
         /* Тёмная тема */
         [data-theme="dark"] {
-            --bg-primary: #121212;
-            --bg-secondary: #1E1E1E;
-            --bg-tertiary: #2C2C2C;
+            --bg-primary: #0D0D0D;
+            --bg-secondary: #1A1A1A;
+            --bg-tertiary: #242424;
             --text-primary: #E0E0E0;
-            --text-secondary: #B0B0B0;
-            --border-color: #3A3A3A;
-            --shadow-color: rgba(0, 0, 0, 0.3);
-            --shadow-hover: rgba(0, 0, 0, 0.5);
+            --text-secondary: #9E9E9E;
+            --border-color: #333333;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --shadow-hover: rgba(0, 0, 0, 0.6);
+
+            /* Brand colors — тёмная тема (приглушённые) */
+            --brand-primary: #1A7A7A;
+            --brand-primary-hover: #146363;
+            --brand-secondary: #5C66A8;
+            --brand-accent: #CC5500;
+            --brand-accent-hover: #A84400;
+            --navbar-bg: #1A3A3A;
+            --hero-gradient-start: #1A3A3A;
+            --hero-gradient-end: #2C3A6A;
+            --badge-info-bg: #00838F;
+            --badge-info-text: #fff;
+            --btn-primary-bg: #1A7A7A;
+            --btn-primary-hover: #146363;
+            --btn-outline-primary-color: #4DB6AC;
+            --btn-outline-primary-border: #4DB6AC;
+            --btn-outline-primary-hover-bg: #1A7A7A;
+            --btn-outline-primary-hover-text: #fff;
+            --chatbot-header-bg: #1A3A3A;
+            --chatbot-user-bg: #1A7A7A;
+            --input-focus-border: #4DB6AC;
+            --alert-info-bg: #003B3F;
+            --alert-info-border: #00838F;
+            --alert-info-text: #B2EBF2;
+            --alert-warning-bg: #3E2723;
+            --alert-warning-border: #CC5500;
+            --alert-warning-text: #FFCC80;
+            --alert-success-bg: #1B3A1B;
+            --alert-success-border: #4CAF50;
+            --alert-success-text: #A5D6A7;
+            --alert-danger-bg: #3E1A1A;
+            --alert-danger-border: #F44336;
+            --alert-danger-text: #EF9A9A;
+            --dropdown-bg: #1A1A1A;
+            --dropdown-border: #333333;
+            --dropdown-hover-bg: #2A2A2A;
+            --breadcrumb-bg: transparent;
+            --breadcrumb-text: #9E9E9E;
+            --breadcrumb-active: #4DB6AC;
+            --card-img-placeholder-bg: linear-gradient(135deg, #1A3A3A 0%, #2C3A6A 100%);
+            --navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28200, 200, 200, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
 
         html, body {
@@ -50,7 +132,7 @@
 
         /* Навигация */
         .navbar {
-            background: #26A6A6 !important;
+            background: var(--navbar-bg) !important;
         }
         .navbar .nav-link {
             color: rgba(255, 255, 255, 0.85) !important;
@@ -62,10 +144,13 @@
             font-weight: 700;
             letter-spacing: 0.5px;
         }
+        .navbar-toggler-icon {
+            background-image: var(--navbar-toggler-icon) !important;
+        }
 
         /* Hero-секция */
         .hero-section {
-            background: linear-gradient(135deg, #26A6A6 0%, #7986CB 100%);
+            background: linear-gradient(135deg, var(--hero-gradient-start) 0%, var(--hero-gradient-end) 100%);
             color: #fff;
             padding: 60px 0 100px;
             position: relative;
@@ -114,13 +199,13 @@
         }
         .search-form-card .form-select:focus,
         .search-form-card .form-control:focus {
-            border-color: #FF6D00;
+            border-color: var(--brand-accent);
             box-shadow: 0 0 0 0.2rem rgba(255, 109, 0, 0.15);
         }
 
         /* Кнопка поиска */
         .btn-search {
-            background: #FF6D00;
+            background: var(--brand-accent);
             border: none;
             color: #fff;
             font-weight: 700;
@@ -131,7 +216,7 @@
             transition: background 0.2s;
         }
         .btn-search:hover {
-            background: #E65100;
+            background: var(--brand-accent-hover);
             color: #fff;
         }
         .btn-search svg {
@@ -175,7 +260,7 @@
         .tour-card .tour-price {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #FF6D00;
+            color: var(--brand-accent);
         }
         .tour-card .tour-info {
             font-size: 0.85rem;
@@ -213,7 +298,7 @@
             transition: background 0.3s ease, box-shadow 0.3s ease;
         }
         .chatbot-header {
-            background: #26A6A6;
+            background: var(--chatbot-header-bg);
             color: #fff;
             padding: 12px 16px;
             font-weight: 700;
@@ -240,7 +325,7 @@
             transition: background 0.3s ease;
         }
         .chat-user {
-            background: #26A6A6;
+            background: var(--chatbot-user-bg);
             color: #fff;
             margin-left: auto;
         }
@@ -264,7 +349,7 @@
         }
         .chatbot-input input:focus {
             outline: none;
-            border-color: #26A6A6;
+            border-color: var(--input-focus-border);
         }
         .chat-quick-buttons .btn {
             font-size: 0.75rem;
@@ -283,7 +368,7 @@
             transition: color 0.3s ease;
         }
         footer a:hover {
-            color: #26A6A6 !important;
+            color: var(--brand-primary) !important;
         }
 
         /* Bootstrap компоненты */
@@ -298,11 +383,118 @@
             color: var(--text-primary);
             border-color: var(--border-color);
         }
+        .alert-info {
+            background: var(--alert-info-bg) !important;
+            border-color: var(--alert-info-border) !important;
+            color: var(--alert-info-text) !important;
+        }
+        .alert-warning {
+            background: var(--alert-warning-bg) !important;
+            border-color: var(--alert-warning-border) !important;
+            color: var(--alert-warning-text) !important;
+        }
+        .alert-success {
+            background: var(--alert-success-bg) !important;
+            border-color: var(--alert-success-border) !important;
+            color: var(--alert-success-text) !important;
+        }
+        .alert-danger {
+            background: var(--alert-danger-bg) !important;
+            border-color: var(--alert-danger-border) !important;
+            color: var(--alert-danger-text) !important;
+        }
         .btn-close {
             filter: invert(0);
         }
         [data-theme="dark"] .btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            background: var(--dropdown-bg) !important;
+            border-color: var(--dropdown-border) !important;
+        }
+        .dropdown-item {
+            color: var(--text-primary) !important;
+        }
+        .dropdown-item:hover {
+            background: var(--dropdown-hover-bg) !important;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--breadcrumb-bg) !important;
+        }
+        .breadcrumb-item a {
+            color: var(--breadcrumb-text) !important;
+        }
+        .breadcrumb-item.active {
+            color: var(--breadcrumb-active) !important;
+        }
+
+        /* Badge */
+        .badge.bg-info {
+            background-color: var(--badge-info-bg) !important;
+            color: var(--badge-info-text) !important;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--btn-primary-bg) !important;
+            border-color: var(--btn-primary-bg) !important;
+        }
+        .btn-primary:hover {
+            background-color: var(--btn-primary-hover) !important;
+            border-color: var(--btn-primary-hover) !important;
+        }
+        .btn-outline-primary {
+            color: var(--btn-outline-primary-color) !important;
+            border-color: var(--btn-outline-primary-border) !important;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--btn-outline-primary-hover-bg) !important;
+            color: var(--btn-outline-primary-hover-text) !important;
+            border-color: var(--btn-outline-primary-hover-bg) !important;
+        }
+        .btn-outline-secondary {
+            color: var(--text-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+        .btn-outline-secondary:hover {
+            background-color: var(--bg-tertiary) !important;
+            color: var(--text-primary) !important;
+        }
+        .btn-outline-danger {
+            color: #ef5350 !important;
+            border-color: #ef5350 !important;
+        }
+        .btn-outline-danger:hover {
+            background-color: #b71c1c !important;
+            color: #fff !important;
+        }
+
+        /* Form controls */
+        .form-control, .form-select {
+            background-color: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--input-focus-border) !important;
+            box-shadow: 0 0 0 0.2rem rgba(77, 182, 172, 0.25) !important;
+        }
+
+        /* Card image placeholder */
+        .card-img-placeholder {
+            background: var(--card-img-placeholder-bg);
+        }
+
+        /* Tour card in catalog */
+        .tour-card .tour-info {
+            color: var(--text-secondary);
         }
     </style>
     {% block extra_css %}{% endblock %}
