@@ -53,6 +53,16 @@
                             </button>
                         </form>
                         {% endif %}
+                        {% if booking.status == 'confirmed' %}
+                        <a href="{% url 'booking:payment' booking.pk %}" class="btn btn-sm btn-success flex-fill">
+                            💳 Оплатить
+                        </a>
+                        {% endif %}
+                        {% if booking.status == 'paid' %}
+                        <button class="btn btn-sm btn-success w-100" disabled>
+                            ✅ Оплачено
+                        </button>
+                        {% endif %}
                         {% if booking.voucher %}
                         <a href="{% url 'booking:download_voucher' booking.pk %}" class="btn btn-sm btn-success" title="Скачать ваучер">
                             📄

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Главная — TurFirm{% endblock %}
 
 {% block content %}
 <!-- Hero-баннер -->
-<section class="hero-section">
+<section class="hero-section" style="background: linear-gradient(135deg, rgba(38,166,166,0.85) 0%, rgba(121,134,203,0.85) 100%), url('{% static 'images/turkey.jpg' %}') center/cover no-repeat;">
     <div class="container text-center">
         <h1 class="display-4 fw-bold mb-3">Найдите свой идеальный тур</h1>
         <p class="lead mb-0">Более 1000 направлений по лучшим ценам</p>
@@ -67,9 +68,13 @@
             {% for tour in tours %}
             <div class="col-lg-3 col-md-6">
                 <div class="card tour-card h-100">
+                    {% if tour.image %}
+                    <img src="{{ tour.image.url }}" class="card-img-top" alt="{{ tour.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
                     <div class="card-img-placeholder">
                         🏖️
                     </div>
+                    {% endif %}
                     <div class="card-body">
                         <h5 class="card-title fw-bold">{{ tour.title }}</h5>
                         <p class="tour-info mb-1">
@@ -145,9 +150,7 @@
         <div class="row g-4">
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
-                        🇹🇷
-                    </div>
+                    <img src="{% static 'images/turkey.jpg' %}" class="card-img-top" alt="Турция" style="height: 200px; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="fw-bold">Турция</h5>
                         <p class="text-muted">Пляжный отдых на Средиземном море. 15 отелей от 30 000 ₽</p>
@@ -157,9 +160,7 @@
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
-                        🇪🇬
-                    </div>
+                    <img src="{% static 'images/egypt.jpg' %}" class="card-img-top" alt="Египет" style="height: 200px; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="fw-bold">Египет</h5>
                         <p class="text-muted">Дайвинг на Красном море и экскурсии к пирамидам. 12 отелей от 25 000 ₽</p>
@@ -169,9 +170,7 @@
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
-                        🇹🇭
-                    </div>
+                    <img src="{% static 'images/thailand.jpg' %}" class="card-img-top" alt="Таиланд" style="height: 200px; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="fw-bold">Таиланд</h5>
                         <p class="text-muted">Экзотические острова и буддийские храмы. 8 отелей от 40 000 ₽</p>

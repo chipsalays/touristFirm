@@ -13,6 +13,34 @@
         </ol>
     </nav>
 
+    {% if booking.status == 'paid' %}
+    <!-- Уже оплачено -->
+    <div class="card shadow-sm">
+        <div class="card-body p-5 text-center">
+            <div style="font-size: 5rem;">✅</div>
+            <h2 class="fw-bold mb-3">Оплачено</h2>
+            <p class="text-muted fs-5 mb-4">Бронь #{{ booking.pk }} успешно оплачена</p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Сумма:</span>
+                        <strong>{{ booking.total_price }} ₽</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Транзакция:</span>
+                        <strong>{{ booking.payment.transaction_id }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Оплачено:</span>
+                        <strong>{{ booking.payment.paid_at|date:"d.m.Y H:i" }}</strong>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'booking:my_bookings' %}" class="btn btn-primary mt-3">Вернуться к броням</a>
+        </div>
+    </div>
+
+    {% else %}
     <h2 class="mb-4">💳 Оплата бронирования</h2>
 
     <div class="row g-4">
@@ -30,7 +58,7 @@
                         <span class="text-muted">К оплате:</span>
                         <span class="tour-price fs-4">{{ booking.total_price }} ₽</span>
                     </div>
-                    <small class="text-muted">Статус: <span class="badge bg-warning text-dark">{{ booking.get_status_display }}</span></small>
+                    <small class="text-muted">Статус: <span class="badge bg-info text-dark">{{ booking.get_status_display }}</span></small>
                 </div>
             </div>
         </div>
@@ -41,7 +69,7 @@
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3">Способ оплаты</h5>
 
-                    <form method="post">
+                    <form method="post" id="payment-form">
                         {% csrf_token %}
 
                         {% if form.non_field_errors %}
@@ -77,16 +105,26 @@
                         </div>
 
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-search flex-fill">
+                            <button type="submit" class="btn btn-search flex-fill" id="pay-btn">
                                 💳 Оплатить {{ booking.total_price }} ₽
                             </button>
                             <a href="{% url 'booking:my_bookings' %}" class="btn btn-outline-secondary">Отмена</a>
                         </div>
                     </form>
+
+                    <!-- Индикатор загрузки -->
+                    <div id="processing" style="display: none; text-align: center; padding: 2rem;">
+                        <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                        <h5 class="fw-bold">Обработка платежа...</h5>
+                        <p class="text-muted">Пожалуйста, не закрывайте страницу</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    {% endif %}
 </div>
 
 <!-- Скрипт для показа/скрытия поля карты -->
@@ -94,18 +132,39 @@
 (function() {
     const paymentMethod = document.getElementById('{{ form.payment_method.id_for_label }}');
     const cardFields = document.getElementById('card-fields');
+    const paymentForm = document.getElementById('payment-form');
+    const payBtn = document.getElementById('pay-btn');
+    const processing = document.getElementById('processing');
 
-    paymentMethod.addEventListener('change', function() {
-        if (this.value === 'card') {
+    if (paymentMethod) {
+        paymentMethod.addEventListener('change', function() {
+            if (this.value === 'card') {
+                cardFields.style.display = 'block';
+            } else {
+                cardFields.style.display = 'none';
+            }
+        });
+
+        // Инициализация
+        if (paymentMethod.value === 'card') {
             cardFields.style.display = 'block';
-        } else {
-            cardFields.style.display = 'none';
         }
-    });
+    }
 
-    // Инициализация
-    if (paymentMethod.value === 'card') {
-        cardFields.style.display = 'block';
+    // Имитация обработки платежа
+    if (paymentForm) {
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Показываем индикатор загрузки
+            paymentForm.style.display = 'none';
+            processing.style.display = 'block';
+
+            // Имитируем задержку обработки платежа (2 секунды)
+            setTimeout(function() {
+                paymentForm.submit();
+            }, 2000);
+        });
     }
 })();
 </script>

@@ -63,4 +63,7 @@ class StatusMachine:
         if to_status == "pending" and booking.user == user:
             return
 
+        if to_status == "paid" and booking.user == user:
+            return
+
         raise ValidationError("У вас нет прав для этого действия")

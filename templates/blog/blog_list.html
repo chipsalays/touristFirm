@@ -1,9 +1,17 @@
 {% extends "base.html" %}
-{% load blog_tags %}
+{% load static blog_tags %}
 
 {% block title %}Блог — TurFirm{% endblock %}
 
 {% block content %}
+<!-- Hero-баннер блога -->
+<section class="hero-section" style="background: linear-gradient(135deg, rgba(38,166,166,0.85) 0%, rgba(121,134,203,0.85) 100%), url('{% static 'images/greece.jpg' %}') center/cover no-repeat; padding: 40px 0 80px;">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">📝 Блог</h1>
+        <p class="lead mb-0">Полезные статьи о путешествиях и курортах</p>
+    </div>
+</section>
+
 <div class="container tour-section">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>📝 Блог</h2>

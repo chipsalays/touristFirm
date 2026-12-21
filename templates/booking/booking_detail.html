@@ -106,6 +106,29 @@
             </div>
             {% endif %}
 
+            {% if is_owner and booking.status == 'confirmed' %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">Оплата</h5>
+                    <p class="text-muted small">Ваша бронь подтверждена! Оплатите, чтобы завершить бронирование.</p>
+                    <a href="{% url 'booking:payment' booking.pk %}" class="btn btn-success w-100">
+                        💳 Оплатить {{ booking.total_price }} ₽
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if is_owner and booking.status == 'paid' %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">Оплата</h5>
+                    <button class="btn btn-success w-100" disabled>
+                        ✅ Оплачено
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
             {% if is_agent %}
             <div class="card shadow-sm">
                 <div class="card-body">

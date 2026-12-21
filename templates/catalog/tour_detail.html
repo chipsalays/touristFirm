@@ -15,9 +15,13 @@
         <!-- Основная информация -->
         <div class="col-lg-8">
             <div class="card shadow-sm">
+                {% if tour.image %}
+                <img src="{{ tour.image.url }}" class="card-img-top" alt="{{ tour.title }}" style="height: 300px; object-fit: cover; border-radius: 12px 12px 0 0;">
+                {% else %}
                 <div class="card-img-placeholder" style="height: 300px; display: flex; align-items: center; justify-content: center; font-size: 5rem; border-radius: 12px 12px 0 0;">
                     🏖️
                 </div>
+                {% endif %}
                 <div class="card-body p-4">
                     <h1 class="card-title fw-bold mb-3">{{ tour.title }}</h1>
 

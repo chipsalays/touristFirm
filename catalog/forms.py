@@ -10,7 +10,7 @@ class TourForm(forms.ModelForm):
 
     class Meta:
         model = Tour
-        fields = ["title", "country", "hotel", "meal_type", "price", "available_from", "available_to"]
+        fields = ["title", "country", "hotel", "meal_type", "price", "available_from", "available_to", "image"]
         widgets = {
             "title": forms.TextInput(attrs={"class": "form-control"}),
             "country": forms.Select(attrs={"class": "form-select"}),
@@ -19,6 +19,7 @@ class TourForm(forms.ModelForm):
             "price": forms.NumberInput(attrs={"class": "form-control", "step": "0.01"}),
             "available_from": forms.DateInput(attrs={"class": "form-control", "type": "date"}),
             "available_to": forms.DateInput(attrs={"class": "form-control", "type": "date"}),
+            "image": forms.ClearableFileInput(attrs={"class": "form-control"}),
         }
 
     def clean(self):

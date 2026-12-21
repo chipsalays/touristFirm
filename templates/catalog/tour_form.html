@@ -10,7 +10,7 @@
         <div class="col-lg-8">
             <div class="card shadow-sm">
                 <div class="card-body p-4">
-                    <form method="post">
+                    <form method="post" enctype="multipart/form-data">
                         {% csrf_token %}
 
                         {% if form.non_field_errors %}
@@ -38,11 +38,20 @@
                         </div>
                         {% endfor %}
 
+                        {% if is_edit and tour.image %}
+                        <div class="mb-3">
+                            <label class="form-label">Текущее изображение</label>
+                            <div>
+                                <img src="{{ tour.image.url }}" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;" alt="{{ tour.title }}">
+                            </div>
+                        </div>
+                        {% endif %}
+
                         <div class="d-flex gap-2 mt-4">
                             <button type="submit" class="btn btn-primary">
                                 {% if is_edit %}Сохранить{% else %}Создать{% endif %}
                             </button>
-                            <a href="{% url 'catalog:tour_detail' tour.pk|default:"0" %}" class="btn btn-outline-secondary">Отмена</a>
+                            <a href="{% url 'catalog:my_tours' %}" class="btn btn-outline-secondary">Отмена</a>
                         </div>
                     </form>
                 </div>

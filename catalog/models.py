@@ -68,6 +68,12 @@ class Tour(models.Model):
         max_length=255,
         verbose_name="Название тура",
     )
+    image = models.ImageField(
+        "Изображение тура",
+        upload_to="tours/images/%Y/%m/",
+        blank=True,
+        null=True,
+    )
     country = models.ForeignKey(
         Country,
         on_delete=models.PROTECT,

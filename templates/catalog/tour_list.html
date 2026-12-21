@@ -1,8 +1,17 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Каталог туров — TurFirm{% endblock %}
 
 {% block content %}
+<!-- Hero-баннер каталога -->
+<section class="hero-section" style="background: linear-gradient(135deg, rgba(38,166,166,0.85) 0%, rgba(121,134,203,0.85) 100%), url('{% static 'images/maldives.jpg' %}') center/cover no-repeat; padding: 40px 0 80px;">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">Каталог туров</h1>
+        <p class="lead mb-0">Подберите тур мечты из нашего предложения</p>
+    </div>
+</section>
+
 <div class="container tour-section">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="mb-0">Каталог туров</h2>
@@ -72,9 +81,13 @@
         {% for tour in page_obj %}
         <div class="col-lg-4 col-md-6">
             <div class="card tour-card h-100">
+                {% if tour.image %}
+                <img src="{{ tour.image.url }}" class="card-img-top" alt="{{ tour.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
                 <div class="card-img-placeholder">
                     🏖️
                 </div>
+                {% endif %}
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title fw-bold">{{ tour.title }}</h5>
                     <p class="tour-info mb-1">

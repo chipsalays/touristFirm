@@ -41,7 +41,7 @@ def booking_create(request, tour_id):
             request.session["booking_guests"] = form.cleaned_data["guests"]
             request.session["booking_full_name"] = form.cleaned_data["full_name"]
             messages.success(request, "Заявка отправлена! Ожидайте подтверждения.")
-            return redirect("booking:payment", pk=booking.pk)
+            return redirect("booking:my_bookings")
     else:
         form = BookingForm()
 
@@ -91,10 +91,9 @@ def payment(request, pk):
         messages.error(request, "Доступ запрещён")
         return redirect("booking:my_bookings")
 
-    # Проверяем что это последняя бронь в сессии
-    session_booking_id = request.session.get("booking_id")
-    if session_booking_id != str(pk):
-        messages.error(request, "Сессия бронирования истекла")
+    # Проверяем что бронь подтверждена агентом (не оплачена и не отменена)
+    if booking.status not in ("confirmed", "pending", "created"):
+        messages.error(request, "Бронь не может быть оплачена")
         return redirect("booking:my_bookings")
 
     if request.method == "POST":
@@ -102,14 +101,16 @@ def payment(request, pk):
         if form.is_valid():
             payment_method = form.cleaned_data["payment_method"]
 
-            # Создаём фейковый платёж
+            # Создаём или обновляем платёж
             try:
-                payment = Payment.objects.create(
+                payment, created = Payment.objects.update_or_create(
                     booking=booking,
-                    amount=booking.total_price,
-                    status="success",
-                    transaction_id="FAKE-" + uuid.uuid4().hex[:12].upper(),
-                    paid_at=timezone.now(),
+                    defaults={
+                        "amount": booking.total_price,
+                        "status": "success",
+                        "transaction_id": "FAKE-" + uuid.uuid4().hex[:12].upper(),
+                        "paid_at": timezone.now(),
+                    },
                 )
 
                 # Переводим бронь в статус "оплачена"

@@ -90,7 +90,7 @@ def tour_detail(request, pk):
 @role_required("agent", "admin")
 def tour_create(request):
     if request.method == "POST":
-        form = TourForm(request.POST)
+        form = TourForm(request.POST, request.FILES)
         if form.is_valid():
             tour = form.save(commit=False)
             tour.created_by = request.user
@@ -107,7 +107,7 @@ def tour_create(request):
 def tour_edit(request, pk):
     tour = get_object_or_404(Tour, pk=pk)
     if request.method == "POST":
-        form = TourForm(request.POST, instance=tour)
+        form = TourForm(request.POST, request.FILES, instance=tour)
         if form.is_valid():
             form.save()
             messages.success(request, "Тур успешно обновлён")
