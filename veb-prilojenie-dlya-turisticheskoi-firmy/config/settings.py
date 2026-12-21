@@ -73,25 +73,6 @@ DATABASES = {
     }
 }
 
-# Use PostgreSQL in production (Render)
-if not DEBUG:
-    try:
-        import psycopg2  # noqa: F401
-        db_host = config("DB_HOST", default="")
-        if db_host:
-            DATABASES = {
-                "default": {
-                    "ENGINE": "django.db.backends.postgresql",
-                    "NAME": config("DB_NAME", default="tourfirm"),
-                    "USER": config("DB_USER", default="tourfirm"),
-                    "PASSWORD": config("DB_PASSWORD", default=""),
-                    "HOST": db_host,
-                    "PORT": config("DB_PORT", default="5432"),
-                }
-            }
-    except ImportError:
-        pass  # Keep SQLite if psycopg2 not installed
-
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
