@@ -3,6 +3,9 @@ venv/
 db.sqlite3
 media/
 vouchers/
+blog/images/
 *.pyc
 __pycache__/
 staticfiles/
+.DS_Store
+node_modules/
