@@ -13,7 +13,13 @@ from decouple import config
 
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=True, cast=bool)
-ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="*", cast=lambda v: [s.strip() for s in v.split(",")])
+
+# Разрешаем все поддомены .onrender.com для Render
+render_hosts = config("ALLOWED_HOSTS", default="*", cast=lambda v: [s.strip() for s in v.split(",")])
+if "*" in render_hosts:
+    ALLOWED_HOSTS = ["*"]
+else:
+    ALLOWED_HOSTS = render_hosts + [".onrender.com"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
