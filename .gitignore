@@ -30,3 +30,12 @@ staticfiles/
 # OS
 .DS_Store
 Thumbs.db
+
+# Production
+staticfiles/
+media/
+vouchers/
+blog/images/
+
+# Deployment
+*.log

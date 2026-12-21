@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: turfirm
+    env: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: turfirm.onrender.com, localhost, 127.0.0.1
+      - key: SECURE_SSL_REDIRECT
+        value: false
+      - key: SESSION_COOKIE_SECURE
+        value: false
+      - key: CSRF_COOKIE_SECURE
+        value: false
+      - key: DB_NAME
+        fromDatabase:
+          name: turfirm-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: turfirm-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: turfirm-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: turfirm-db
+          property: host
+
+databases:
+  - name: turfirm-db
+    plan: free
