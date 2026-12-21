@@ -6,12 +6,14 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 from decouple import config
 
-SECRET_KEY = config("SECRET_KEY")
+# Генерируем SECRET_KEY если не задан в окружении
+SECRET_KEY = config("SECRET_KEY", default=os.urandom(50).hex())
 DEBUG = config("DEBUG", default=True, cast=bool)
 
 # Разрешаем все поддомены .onrender.com для Render
