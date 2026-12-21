@@ -92,4 +92,206 @@
         </div>
     </div>
 </section>
+
+<!-- Секция: Почему выбирают нас -->
+<section class="py-5" style="background: var(--bg-tertiary);">
+    <div class="container">
+        <h2 class="text-center mb-5">Почему выбирают TurFirm</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3" style="font-size: 3rem;">🏆</div>
+                        <h5 class="fw-bold">10+ лет опыта</h5>
+                        <p class="text-muted">Работаем на рынке с 2015 года и знаем всё о лучших курортах</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3" style="font-size: 3rem;">💰</div>
+                        <h5 class="fw-bold">Лучшие цены</h5>
+                        <p class="text-muted">Гарантируем самые низкие цены на туры или вернём разницу</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3" style="font-size: 3rem;">🛡️</div>
+                        <h5 class="fw-bold">Безопасность</h5>
+                        <p class="text-muted">Все туры застрахованы. Полная поддержка 24/7 во время путешествия</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3" style="font-size: 3rem;">⭐</div>
+                        <h5 class="fw-bold">50 000+ клиентов</h5>
+                        <p class="text-muted">Более 50 тысяч довольных клиентов по всей России</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция: Популярные направления -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Популярные направления</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        🇹🇷
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Турция</h5>
+                        <p class="text-muted">Пляжный отдых на Средиземном море. 15 отелей от 30 000 ₽</p>
+                        <a href="{% url 'catalog:tour_list' %}?country={{ countries|first|default:'' }}" class="btn btn-outline-primary btn-sm">Смотреть туры →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        🇪🇬
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Египет</h5>
+                        <p class="text-muted">Дайвинг на Красном море и экскурсии к пирамидам. 12 отелей от 25 000 ₽</p>
+                        <a href="{% url 'catalog:tour_list' %}?country={{ countries|first|default:'' }}" class="btn btn-outline-primary btn-sm">Смотреть туры →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                    <div class="card-img-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        🇹🇭
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Таиланд</h5>
+                        <p class="text-muted">Экзотические острова и буддийские храмы. 8 отелей от 40 000 ₽</p>
+                        <a href="{% url 'catalog:tour_list' %}?country={{ countries|first|default:'' }}" class="btn btn-outline-primary btn-sm">Смотреть туры →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция: Как это работает -->
+<section class="py-5" style="background: var(--bg-tertiary);">
+    <div class="container">
+        <h2 class="text-center mb-5">Как забронировать тур</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="position-relative mb-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: #26A6A6; color: white; font-size: 1.5rem; font-weight: bold;">1</div>
+                </div>
+                <h5 class="fw-bold">Выберите тур</h5>
+                <p class="text-muted">Используйте фильтры для подбора идеального тура</p>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="position-relative mb-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: #26A6A6; color: white; font-size: 1.5rem; font-weight: bold;">2</div>
+                </div>
+                <h5 class="fw-bold">Заполните форму</h5>
+                <p class="text-muted">Укажите личные данные и количество человек</p>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="position-relative mb-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: #26A6A6; color: white; font-size: 1.5rem; font-weight: bold;">3</div>
+                </div>
+                <h5 class="fw-bold">Оплатите онлайн</h5>
+                <p class="text-muted">Безопасная оплата картой или через СБП</p>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="position-relative mb-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: #26A6A6; color: white; font-size: 1.5rem; font-weight: bold;">4</div>
+                </div>
+                <h5 class="fw-bold">Получите ваучер</h5>
+                <p class="text-muted">Скачайте ваучер и отправляйтесь в путешествие</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция: CTA — Подписка на рассылку -->
+<section class="py-5">
+    <div class="container">
+        <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #26A6A6 0%, #7986CB 100%);">
+            <div class="card-body p-5 text-center text-white">
+                <h2 class="fw-bold mb-3">🎁 Скидка 10% на первый тур</h2>
+                <p class="lead mb-4">Подпишитесь на рассылку и получите промокод на скидку</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <form class="d-flex gap-2">
+                            <input type="email" class="form-control" placeholder="Введите ваш email">
+                            <button type="submit" class="btn btn-light fw-bold">Подписаться</button>
+                        </form>
+                        <small class="text-white-50 mt-2 d-block">Мы не рассылаем спам. Только лучшие предложения.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция: Отзывы -->
+<section class="py-5" style="background: var(--bg-tertiary);">
+    <div class="container">
+        <h2 class="text-center mb-5">Что говорят наши клиенты</h2>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3">⭐⭐⭐⭐⭐</div>
+                        <p class="mb-3">"Отличный сервис! Бронировала тур в Турцию, всё прошло гладко. Ваучер получила сразу после оплаты."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">А</div>
+                            <div>
+                                <strong>Анна К.</strong>
+                                <div class="text-muted small">Москва</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3">⭐⭐⭐⭐⭐</div>
+                        <p class="mb-3">"Лучшие цены на рынке! Брал тур на Мальдивы, сэкономил почти 20 тысяч по сравнению с другими агентствами."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">Д</div>
+                            <div>
+                                <strong>Дмитрий П.</strong>
+                                <div class="text-muted small">Санкт-Петербург</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="mb-3">⭐⭐⭐⭐⭐</div>
+                        <p class="mb-3">"Чат-бот помог выбрать отель за 5 минут! Очень удобный сайт и быстрое бронирование."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">М</div>
+                            <div>
+                                <strong>Мария С.</strong>
+                                <div class="text-muted small">Казань</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
