@@ -16,12 +16,13 @@ from decouple import config
 SECRET_KEY = config("SECRET_KEY", default=os.urandom(50).hex())
 DEBUG = config("DEBUG", default=True, cast=bool)
 
-# Разрешаем все поддомены .onrender.com для Render
-render_hosts = config("ALLOWED_HOSTS", default="*", cast=lambda v: [s.strip() for s in v.split(",")])
-if "*" in render_hosts:
+# Разрешаем все хосты для деплоя
+allowed = config("ALLOWED_HOSTS", default="*")
+if allowed == "*":
     ALLOWED_HOSTS = ["*"]
+    USE_X_FORWARDED_HOST = True
 else:
-    ALLOWED_HOSTS = render_hosts + [".onrender.com"]
+    ALLOWED_HOSTS = [s.strip() for s in allowed.split(",")]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
