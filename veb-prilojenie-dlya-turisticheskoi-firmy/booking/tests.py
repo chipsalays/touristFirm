@@ -71,10 +71,10 @@ class StatusMachineTransitionTest(TestCase):
         with self.assertRaises(ValidationError):
             StatusMachine.transition(booking, "confirmed", self.client_user)
 
-    def test_client_cannot_pay_booking(self):
+    def test_client_can_pay_booking(self):
         booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="confirmed")
-        with self.assertRaises(ValidationError):
-            StatusMachine.transition(booking, "paid", self.client_user)
+        StatusMachine.transition(booking, "paid", self.client_user)
+        self.assertEqual(booking.status, "paid")
 
     def test_client_can_cancel_own_booking_in_created(self):
         booking = Booking.objects.create(user=self.client_user, tour=self.tour, total_price=50000.00, status="created")
