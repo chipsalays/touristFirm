@@ -1,0 +1,274 @@
+[
+{
+  "model": "catalog.tour",
+  "pk": 1,
+  "fields": {
+    "title": "Отдых в Анталии — Rixos Premium",
+    "image": "images/antalya_rixos.jpg",
+    "country": 1,
+    "hotel": 1,
+    "meal_type": 1,
+    "price": "89990.00",
+    "available_from": "2026-06-01",
+    "available_to": "2026-09-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-06T16:27:58.155Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 2,
+  "fields": {
+    "title": "Хургада — Hilton Sharm Beach",
+    "image": "images/sharm_sossana.jpg",
+    "country": 2,
+    "hotel": 3,
+    "meal_type": 4,
+    "price": "65000.00",
+    "available_from": "2026-07-01",
+    "available_to": "2026-10-31",
+    "is_active": true,
+    "created_by": 4,
+    "created_at": "2026-12-11T16:34:54.065Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 3,
+  "fields": {
+    "title": "Пхукет — Banyan Tree",
+    "image": "images/phuket_banyan.jpg",
+    "country": 3,
+    "hotel": 4,
+    "meal_type": 2,
+    "price": "120000.00",
+    "available_from": "2026-11-01",
+    "available_to": "2027-03-31",
+    "is_active": true,
+    "created_by": 4,
+    "created_at": "2026-12-11T16:34:54.073Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 4,
+  "fields": {
+    "title": "Дубай — Atlantis The Palm",
+    "image": "images/dubai_atlantis.jpg",
+    "country": 4,
+    "hotel": 5,
+    "meal_type": 3,
+    "price": "150000.00",
+    "available_from": "2026-12-01",
+    "available_to": "2027-04-30",
+    "is_active": true,
+    "created_by": 4,
+    "created_at": "2026-12-11T16:34:54.079Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 5,
+  "fields": {
+    "title": "Анталья — Rixos Premium",
+    "image": "images/antalya_rixos.jpg",
+    "country": 1,
+    "hotel": 2,
+    "meal_type": 4,
+    "price": "89990.00",
+    "available_from": "2026-06-01",
+    "available_to": "2026-09-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:27.975Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 6,
+  "fields": {
+    "title": "Анталья — Maxx Royal",
+    "image": "images/antalya_maxx_royal.jpg",
+    "country": 1,
+    "hotel": 6,
+    "meal_type": 1,
+    "price": "105000.00",
+    "available_from": "2026-06-15",
+    "available_to": "2026-10-15",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:27.982Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 7,
+  "fields": {
+    "title": "Шарм-эль-Шейх — Sossana Beach",
+    "image": "images/sharm_sossana.jpg",
+    "country": 2,
+    "hotel": 7,
+    "meal_type": 1,
+    "price": "48000.00",
+    "available_from": "2026-08-01",
+    "available_to": "2026-11-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:27.986Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 8,
+  "fields": {
+    "title": "Пхукет — Centara Grand",
+    "image": "images/phuket_centara.jpg",
+    "country": 3,
+    "hotel": 8,
+    "meal_type": 3,
+    "price": "95000.00",
+    "available_from": "2026-10-01",
+    "available_to": "2027-04-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:27.990Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 9,
+  "fields": {
+    "title": "Дубай — Jumeirah Al Naseem",
+    "image": "images/dubai_jumeriah.jpg",
+    "country": 4,
+    "hotel": 9,
+    "meal_type": 2,
+    "price": "135000.00",
+    "available_from": "2026-11-15",
+    "available_to": "2027-03-31",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:27.995Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 10,
+  "fields": {
+    "title": "Курорт — Sunrise Albatros",
+    "image": "images/sunrise_albatros.jpg",
+    "country": 2,
+    "hotel": 11,
+    "meal_type": 1,
+    "price": "52000.00",
+    "available_from": "2026-09-01",
+    "available_to": "2026-12-31",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.000Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 11,
+  "fields": {
+    "title": "Курорт — Barcelo Puerto Plata",
+    "image": "images/barcelo.jpg",
+    "country": 11,
+    "hotel": 12,
+    "meal_type": 4,
+    "price": "180000.00",
+    "available_from": "2026-12-15",
+    "available_to": "2027-04-15",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.005Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 12,
+  "fields": {
+    "title": "Куба — Iberostar Grand",
+    "image": "images/cuba_iberostar.jpg",
+    "country": 8,
+    "hotel": 13,
+    "meal_type": 1,
+    "price": "165000.00",
+    "available_from": "2026-12-20",
+    "available_to": "2027-03-20",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.009Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 13,
+  "fields": {
+    "title": "Греция — Costa Navarino",
+    "image": "images/grecia_costa.jpg",
+    "country": 9,
+    "hotel": 14,
+    "meal_type": 3,
+    "price": "110000.00",
+    "available_from": "2026-05-01",
+    "available_to": "2026-10-31",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.013Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 14,
+  "fields": {
+    "title": "Италия — Belmond Hotel",
+    "image": "images/italia_belmond.jpg",
+    "country": 10,
+    "hotel": 15,
+    "meal_type": 2,
+    "price": "145000.00",
+    "available_from": "2026-06-01",
+    "available_to": "2026-09-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.017Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 15,
+  "fields": {
+    "title": "Самуи — Baan Samui Resort",
+    "image": "images/samui_baan.jpg",
+    "country": 3,
+    "hotel": 10,
+    "meal_type": 5,
+    "price": "88000.00",
+    "available_from": "2026-11-01",
+    "available_to": "2027-04-30",
+    "is_active": true,
+    "created_by": 2,
+    "created_at": "2026-12-16T20:55:28.022Z"
+  }
+},
+{
+  "model": "catalog.tour",
+  "pk": 16,
+  "fields": {
+    "title": "Italy Luxar",
+    "image": "tours/images/2026/12/танзания.jpg",
+    "country": 10,
+    "hotel": 1,
+    "meal_type": 5,
+    "price": "2000000.00",
+    "available_from": "2027-01-08",
+    "available_to": "2027-02-27",
+    "is_active": false,
+    "created_by": 2,
+    "created_at": "2026-12-21T17:36:46.501Z"
+  }
+}
+]

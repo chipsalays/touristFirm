@@ -1,0 +1,79 @@
+[
+{
+  "model": "catalog.country",
+  "pk": 1,
+  "fields": {
+    "name": "Турция"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 2,
+  "fields": {
+    "name": "Египет"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 3,
+  "fields": {
+    "name": "Таиланд"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 4,
+  "fields": {
+    "name": "ОАЭ"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 5,
+  "fields": {
+    "name": "Шри-Ланка"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 6,
+  "fields": {
+    "name": "Мальдивы"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 7,
+  "fields": {
+    "name": "Мексика"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 8,
+  "fields": {
+    "name": "Куба"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 9,
+  "fields": {
+    "name": "Греция"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 10,
+  "fields": {
+    "name": "Италия"
+  }
+},
+{
+  "model": "catalog.country",
+  "pk": 11,
+  "fields": {
+    "name": "Доминикана"
+  }
+}
+]

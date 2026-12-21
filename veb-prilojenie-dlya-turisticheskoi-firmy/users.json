@@ -1,0 +1,154 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ux6Z3gDsQ0nn6M82XiyivZ$xRBGIRR5JWX+5sRmogvxkWrNaISCgMefb32MQxAwTzw=",
+    "last_login": "2026-12-16T22:08:10.188Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@tourfirm.ru",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-06T14:54:55.250Z",
+    "role": "client",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$W0C85zJ6C45yCaFx6kEYJE$MKh85SfpxkGd/kXRVMzAqr9agiP8cZPKcQ7o1bUyp10=",
+    "last_login": "2026-12-21T17:35:30.327Z",
+    "is_superuser": false,
+    "username": "agent1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T16:27:58.122Z",
+    "role": "agent",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$RUpVtyVv8SNkrJCZphZGX4$qVMeb2quVyJER24hUhkBuOdOoNtphJe4K4GHV6Rhf+s=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "client1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T16:27:58.129Z",
+    "role": "client",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$sKZYTdFbTSL0LHnolutJvq$S8RrVFfU9de13pNv5frloAX0bzIOujM6J9uEWKj9Fpg=",
+    "last_login": "2026-12-21T19:29:21.356Z",
+    "is_superuser": false,
+    "username": "agent_demo",
+    "first_name": "",
+    "last_name": "",
+    "email": "agent@tourfirm.ru",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-07T16:58:16.909Z",
+    "role": "agent",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$bQ9Zi3Q3mn2nWgjuRDag1H$xzqB3/uNgOzNQhqniqG6+7tiWSfkUw9Z6vDdlJBpqcI=",
+    "last_login": "2026-12-21T21:34:31.909Z",
+    "is_superuser": true,
+    "username": "admin_demo",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@tourfirm.ru",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-07T16:58:17.096Z",
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$rBDqNCt71k6ogTS8dJBzFq$bDlcueUmn8aCwHRCnaJKoyufWRUkGyqolaZSXR3rQE8=",
+    "last_login": "2026-12-21T20:45:26.978Z",
+    "is_superuser": false,
+    "username": "client_demo",
+    "first_name": "",
+    "last_name": "",
+    "email": "client@tourfirm.ru",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-07T16:58:17.272Z",
+    "role": "client",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$sR3a1k0p3rE1vCEkOI6Pl6$yFUfdtHbCOOokgJYWY/Zaahc3EtpIxukLCvklx1SUsM=",
+    "last_login": "2026-12-16T19:38:14.269Z",
+    "is_superuser": false,
+    "username": "admin1",
+    "first_name": "",
+    "last_name": "",
+    "email": "dolbaebbarabare@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-16T19:38:02.044Z",
+    "role": "client",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$blPpvsElsjntV0j95Syc2f$Amq3kk79vpqNjgicso/pa4O/ND8ACL1WYW/IJ1xq5Ls=",
+    "last_login": "2026-12-16T19:57:34.702Z",
+    "is_superuser": false,
+    "username": "admin2",
+    "first_name": "",
+    "last_name": "",
+    "email": "dolbaebbarabare@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-16T19:57:19.957Z",
+    "role": "client",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
