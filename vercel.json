@@ -1,0 +1,18 @@
+{
+  "builds": [
+    {
+      "src": "veb-prilojenie-dlya-turisticheskoi-firmy/**",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/veb-prilojenie-dlya-turisticheskoi-firmy/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "veb-prilojenie-dlya-turisticheskoi-firmy/handler.py"
+    }
+  ]
+}
