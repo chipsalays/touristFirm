@@ -14,7 +14,9 @@ from decouple import config
 import dj_database_url
 
 # Генерируем SECRET_KEY если не задан в окружении
-SECRET_KEY = config("SECRET_KEY", default=os.urandom(50).hex())
+# Жёстко задаём ключ — при каждом запуске os.urandom() генерирует новый ключ,
+# из-за чего все сессии становятся невалидными и пользователя выкидывает
+SECRET_KEY = config("SECRET_KEY", default="django-insecure-abc123xyz789def456ghi012jkl345mno678pqr901stu234vwx567")
 DEBUG = config("DEBUG", default=True, cast=bool)
 
 # Разрешённые хосты
@@ -128,9 +130,9 @@ SECURE_HSTS_SECONDS = 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
 
-# Secure cookie settings — False для HTTP-хостингов
-SESSION_COOKIE_SECURE = config("SESSION_COOKIE_SECURE", default=False, cast=bool)
-CSRF_COOKIE_SECURE = config("CSRF_COOKIE_SECURE", default=False, cast=bool)
+# Secure cookie settings — ЖЁСТКО False для HTTP-хостингов
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
 
 # Additional security headers
 SECURE_BROWSER_XSS_FILTER = True
@@ -141,7 +143,9 @@ X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_AGE = 1800
 
 # Session settings — critical for authentication
-SESSION_ENGINE = "django.contrib.sessions.backends.db"
+# Используем cookie-based сессии — они хранятся в браузере, а не в БД
+# Это решает проблему эфемерной файловой системы Layero
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 SESSION_COOKIE_NAME = "sessionid"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
