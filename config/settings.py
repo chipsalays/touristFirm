@@ -119,7 +119,8 @@ DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="noreply@tourfirm.loca
 # ============================================================================
 
 # Force HTTPS (enabled in production)
-SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=not DEBUG, cast=bool)
+# Layero работает за reverse proxy и сам обрабатывает HTTPS
+SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=False, cast=bool)
 
 # HTTP Strict Transport Security (1 year)
 SECURE_HSTS_SECONDS = 31536000
