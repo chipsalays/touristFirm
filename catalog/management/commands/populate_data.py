@@ -14,18 +14,22 @@ class Command(BaseCommand):
         self.stdout.write("Создание тестовых данных...")
 
         # --- Пользователи ---
-        admin, _ = User.objects.get_or_create(
-            username="admin",
-            defaults={"is_superuser": True, "is_staff": True, "role": "admin"},
-        )
-        agent, _ = User.objects.get_or_create(
-            username="agent1",
-            defaults={"role": "agent"},
-        )
-        client, _ = User.objects.get_or_create(
-            username="client1",
-            defaults={"role": "client"},
-        )
+        users_data = [
+            {"username": "admin", "role": "client", "is_superuser": True, "is_staff": True},
+            {"username": "admin_demo", "role": "admin", "is_staff": True},
+            {"username": "agent1", "role": "agent"},
+            {"username": "agent_demo", "role": "agent"},
+            {"username": "client1", "role": "client"},
+            {"username": "client_demo", "role": "client"},
+            {"username": "admin1", "role": "client"},
+            {"username": "admin2", "role": "client"},
+        ]
+        
+        for user_data in users_data:
+            username = user_data.pop("username")
+            user, created = User.objects.get_or_create(username=username, defaults=user_data)
+            user.set_password("test1234")
+            user.save()
 
         # --- Страны ---
         countries_data = [
@@ -214,6 +218,7 @@ class Command(BaseCommand):
         ]
 
         created_count = 0
+        agent = User.objects.get(username="agent1")
         for data in tours_data:
             tour, created = Tour.objects.get_or_create(
                 title=data["title"],

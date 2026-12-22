@@ -17,6 +17,8 @@ class Command(BaseCommand):
             username="agent1",
             defaults={"role": "agent"},
         )
+        author.set_password("test1234")
+        author.save()
 
         posts_data = [
             {
