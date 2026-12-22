@@ -140,8 +140,7 @@ X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_AGE = 1800
 
 # Session settings — critical for authentication
-SESSION_ENGINE = "django.contrib.sessions.backends.file"
-SESSION_FILE_PATH = BASE_DIR / "sessions"
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_NAME = "sessionid"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
