@@ -21,7 +21,10 @@ DEBUG = config("DEBUG", default=True, cast=bool)
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1,touristfirm.layero.app,touristfirm-master.layero.app").split(",")
 
 # CSRF доверенные origin (для HTTPS-домена хостинга)
-CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", default="http://localhost,http://127.0.0.1").split(",")
+CSRF_TRUSTED_ORIGINS = config(
+    "CSRF_TRUSTED_ORIGINS",
+    default="http://localhost,http://127.0.0.1,https://touristfirm.layero.app,https://touristfirm-master.layero.app"
+).split(",")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
