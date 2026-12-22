@@ -32,9 +32,17 @@ def login_view(request):
         username = request.POST.get("username")
         password = request.POST.get("password")
         
+        # Проверяем что данные пришли
+        if not username or not password:
+            messages.error(request, "Заполните все поля")
+            form = AuthenticationForm(request)
+            return render(request, "registration/login.html", {"form": form})
+        
+        # Аутентификация
         user = authenticate(request, username=username, password=password)
         
         if user is not None:
+            # Входим
             auth_login(request, user)
             messages.success(request, f"Добро пожаловать, {user.username}!")
             return redirect("core:home")

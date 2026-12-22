@@ -118,16 +118,16 @@ DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="noreply@tourfirm.loca
 # SECURITY SETTINGS (Production)
 # ============================================================================
 
-# Force HTTPS (enabled in production)
-# Layero работает за reverse proxy и сам обрабатывает HTTPS
+# Force HTTPS — отключаем, т.к. Layero сам обрабатывает HTTPS на уровне прокси
 SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=False, cast=bool)
 
-# HTTP Strict Transport Security (1 year)
-SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
+# HSTS — отключаем полностью! Он заставляет браузер всегда использовать HTTPS
+# даже когда сайт работает по HTTP. Это ломает работу на Layero.
+SECURE_HSTS_SECONDS = 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
 
-# Secure cookie settings — отключаем для HTTP-хостингов (Layero)
+# Secure cookie settings — False для HTTP-хостингов
 SESSION_COOKIE_SECURE = config("SESSION_COOKIE_SECURE", default=False, cast=bool)
 CSRF_COOKIE_SECURE = config("CSRF_COOKIE_SECURE", default=False, cast=bool)
 
