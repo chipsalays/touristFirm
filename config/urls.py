@@ -22,3 +22,7 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+else:
+    # Production — WhiteNoise не раздаёт media, нужен отдельный view
+    from django.views.static import serve
+    urlpatterns += path("media/<path:path>", serve, {"document_root": str(settings.MEDIA_ROOT)})

@@ -74,12 +74,36 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Database — SQLite локально, PostgreSQL на хостинге (Layero/Render)
+if config("DATABASE_URL", default=""):
+    DATABASES = {
+        "default": dj_database_url.config(
+            config="DATABASE_URL",
+            conn_max_age=600,
+            ssl_require=True if not DEBUG else False,
+        )
     }
-}
+elif config("DB_HOST", default="") and config("DB_NAME", default=""):
+    # Render/Layero формат: отдельные переменные DB_HOST, DB_NAME, DB_USER, DB_PASSWORD
+    db_conn_str = (
+        f"postgres://{config('DB_USER')}:{config('DB_PASSWORD')}"
+        f"@{config('DB_HOST')}:{config('DB_PORT', default='5432', cast=int)}"
+        f"/{config('DB_NAME')}"
+    )
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=db_conn_str,
+            conn_max_age=600,
+            ssl_require=True if not DEBUG else False,
+        )
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -139,17 +163,16 @@ SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
-# Session lifetime (30 minutes of inactivity)
-SESSION_COOKIE_AGE = 1800
-
 # Session settings — critical for authentication
-# Используем cookie-based сессии — они хранятся в браузере, а не в БД
-# Это решает проблему эфемерной файловой системы Layero
-SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+# Используем database-backed сессии — хранятся в БД, а не в cookie браузера
+# Cookie-based сессии (signed_cookies) раздували cookie до 4KB лимита,
+# из-за чего браузер отбрасывал cookie и пользователя выкидывало из аккаунта
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_NAME = "sessionid"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 86400  # 24 часа
+SESSION_COOKIE_DOMAIN = ".layero.app"  # Работает на всех поддоменах layero.app
 
 # Trust proxy headers for Layero (reverse proxy)
 USE_X_FORWARDED_HOST = True
