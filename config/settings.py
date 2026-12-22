@@ -18,7 +18,7 @@ SECRET_KEY = config("SECRET_KEY", default=os.urandom(50).hex())
 DEBUG = config("DEBUG", default=True, cast=bool)
 
 # Разрешённые хосты
-ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1,touristfirm.layero.app").split(",")
+ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1,touristfirm.layero.app,touristfirm-master.layero.app").split(",")
 
 # CSRF доверенные origin (для HTTPS-домена хостинга)
 CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", default="http://localhost,http://127.0.0.1").split(",")
