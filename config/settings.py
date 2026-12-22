@@ -137,3 +137,13 @@ X_FRAME_OPTIONS = "DENY"
 
 # Session lifetime (30 minutes of inactivity)
 SESSION_COOKIE_AGE = 1800
+
+# Session settings — critical for authentication
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_NAME = "sessionid"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+
+# Trust proxy headers for Layero (reverse proxy)
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

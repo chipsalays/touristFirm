@@ -8,12 +8,8 @@ app_name = "accounts"
 urlpatterns = [
     # Регистрация нового пользователя
     path("register/", views.register, name="register"),
-    # Вход — используем стандартный LoginView Django
-    path(
-        "login/",
-        auth_views.LoginView.as_view(redirect_authenticated_user=True),
-        name="login",
-    ),
+    # Вход — явный view с отладкой
+    path("login/", views.login_view, name="login"),
     # Выход — стандартный LogoutView Django
     path(
         "logout/",

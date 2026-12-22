@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
+from django.contrib.auth import authenticate, login as auth_login
 
 from .forms import CustomUserCreationForm
 
@@ -21,5 +22,28 @@ def register(request):
     return render(request, "registration/register.html", {"form": form, "submitted": submitted})
 
 
+def login_view(request):
+    """Явный view для входа с отладкой"""
+    if request.user.is_authenticated:
+        return redirect("core:home")
+    
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        
+        user = authenticate(request, username=username, password=password)
+        
+        if user is not None:
+            auth_login(request, user)
+            messages.success(request, f"Добро пожаловать, {user.username}!")
+            return redirect("core:home")
+        else:
+            messages.error(request, "Неверный логин или пароль")
+    
+    return render(request, "registration/login.html")
+
+
 def profile(request):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     return render(request, "profile.html")
