@@ -41,7 +41,7 @@ def login_view(request):
         else:
             messages.error(request, "Неверный логин или пароль")
     
-    form = AuthenticationForm()
+    form = AuthenticationForm(request)
     return render(request, "registration/login.html", {"form": form})
 
 
