@@ -74,14 +74,9 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+        default="postgresql://postgres:tartaglia1717@db.tzselpjnfqbpscilukms.supabase.co:5432/postgres"
     )
 }
-
-# Если DATABASE_URL задан (PostgreSQL) — используем его
-db_from_env = dj_database_url.config(conn_max_age=600)
-if db_from_env:
-    DATABASES["default"].update(db_from_env)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -145,11 +140,12 @@ X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_AGE = 1800
 
 # Session settings — critical for authentication
-SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_ENGINE = "django.contrib.sessions.backends.file"
+SESSION_FILE_PATH = BASE_DIR / "sessions"
 SESSION_COOKIE_NAME = "sessionid"
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = "None"
-SESSION_COOKIE_DOMAIN = ".layero.app"
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_AGE = 86400  # 24 часа
 
 # Trust proxy headers for Layero (reverse proxy)
 USE_X_FORWARDED_HOST = True
