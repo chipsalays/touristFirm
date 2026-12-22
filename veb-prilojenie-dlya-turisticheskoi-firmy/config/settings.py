@@ -17,12 +17,8 @@ SECRET_KEY = config("SECRET_KEY", default=os.urandom(50).hex())
 DEBUG = config("DEBUG", default=True, cast=bool)
 
 # Разрешаем все хосты для деплоя
-allowed = config("ALLOWED_HOSTS", default="*")
-if allowed == "*":
-    ALLOWED_HOSTS = ["*"]
-    USE_X_FORWARDED_HOST = True
-else:
-    ALLOWED_HOSTS = [s.strip() for s in allowed.split(",")]
+allowed = config("ALLOWED_HOSTS", default="layero.app,localhost,127.0.0.1")
+ALLOWED_HOSTS = [s.strip() for s in allowed.split(",")]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
