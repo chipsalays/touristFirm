@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login
+from django.contrib.auth.forms import AuthenticationForm
 
 from .forms import CustomUserCreationForm
 
@@ -40,7 +41,8 @@ def login_view(request):
         else:
             messages.error(request, "Неверный логин или пароль")
     
-    return render(request, "registration/login.html")
+    form = AuthenticationForm()
+    return render(request, "registration/login.html", {"form": form})
 
 
 def profile(request):
